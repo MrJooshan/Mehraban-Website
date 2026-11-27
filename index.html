@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f7f8fc">
+    <meta name="description" content="مهربان؛ همراه خانواده در مسیر رشد، یادگیری و شادی.">
+    <title>مهربان | همراه خانواده، همراه رشد</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== هدر ==================== -->
+    <header class="main-header">
+        <div class="header-glow" aria-hidden="true"></div>
+        <div class="container header-inner">
+            <a href="#" class="logo" aria-label="مهربان — خانه">
+                <span class="logo-mark">
+                    <span class="logo-ring"></span>
+                    <i class="fa-solid fa-shapes logo-shape"></i>
+                    <i class="fa-solid fa-heart logo-heart"></i>
+                    <span class="logo-spark logo-spark-1"></span>
+                    <span class="logo-spark logo-spark-2"></span>
+                </span>
+                <span class="logo-text">
+                    <span class="logo-title">مهربان</span>
+                    <span class="logo-tagline">همراه خانواده، همراه رشد</span>
+                </span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="ناوبری اصلی">
+                <a href="#" class="nav-link"><span>خانه</span></a>
+                <a href="#" class="nav-link"><span>مشاوره</span></a>
+                <a href="#" class="nav-link"><span>جامعه</span></a>
+                <a href="#" class="nav-link"><span>فروشگاه</span></a>
+                <a href="#" class="nav-link"><span>فیلم آموزشی</span></a>
+                <a href="#" class="nav-link"><span>بازی و نقاشی</span></a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-bar desktop-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="جستجو..." aria-label="جستجو">
+                </div>
+
+                <button class="icon-btn notification-btn" type="button" aria-label="اعلان‌ها" data-auth-only>
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge-dot"></span>
+                    <span class="notification-glow" aria-hidden="true"></span>
+                </button>
+
+                <div class="auth-buttons" data-guest-only>
+                    <a href="#" class="btn-login">ورود</a>
+                    <a href="#" class="btn-register">ثبت نام</a>
+                </div>
+
+                <button class="user-profile" type="button" aria-label="پروفایل کاربر" data-auth-only>
+                    <img src="https://i.pravatar.cc/80?img=5" alt="" />
+                    <span class="user-name">سارا</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-menu">
+                    <span class="menu-toggle-box">
+                        <span class="menu-line"></span>
+                        <span class="menu-line"></span>
+                        <span class="menu-line"></span>
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <div class="container mobile-search-container">
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="جستجو در مهربان...">
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== منوی موبایل ==================== -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+        <div class="mobile-menu-backdrop" data-menu-close></div>
+        <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="منوی موبایل">
+            <div class="mobile-menu-header">
+                <span class="logo-mark logo-mark--sm" aria-hidden="true">
+                    <span class="logo-ring"></span>
+                    <i class="fa-solid fa-shapes logo-shape"></i>
+                    <i class="fa-solid fa-heart logo-heart"></i>
+                </span>
+                <button class="menu-close" type="button" aria-label="بستن منو" data-menu-close>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <nav class="mobile-nav" aria-label="ناوبری موبایل">
+                <a href="#" class="mobile-nav-link"><i class="fa-solid fa-house"></i><span>خانه</span><i class="fa-solid fa-arrow-left"></i></a>
+                <a href="#" class="mobile-nav-link"><i class="fa-solid fa-user-tie"></i><span>مشاوره</span><i class="fa-solid fa-arrow-left"></i></a>
+                <a href="#" class="mobile-nav-link"><i class="fa-solid fa-users"></i><span>جامعه</span><i class="fa-solid fa-arrow-left"></i></a>
+                <a href="#" class="mobile-nav-link"><i class="fa-solid fa-cart-shopping"></i><span>فروشگاه</span><i class="fa-solid fa-arrow-left"></i></a>
+                <a href="#" class="mobile-nav-link"><i class="fa-solid fa-play"></i><span>فیلم آموزشی</span><i class="fa-solid fa-arrow-left"></i></a>
+                <a href="#" class="mobile-nav-link"><i class="fa-solid fa-palette"></i><span>بازی و نقاشی</span><i class="fa-solid fa-arrow-left"></i></a>
+            </nav>
+            <div class="mobile-menu-footer" data-guest-only>
+                <a href="#" class="btn-login">ورود</a>
+                <a href="#" class="btn-register">ثبت نام</a>
+            </div>
+            <div class="mobile-menu-footer" data-auth-only>
+                <a href="#" class="mobile-profile-link"><img src="https://i.pravatar.cc/80?img=5" alt=""> پروفایل من</a>
+            </div>
+        </div>
+    </div>
+
+    <main class="main-content container">
+
+        <!-- ==================== هیرو ==================== -->
+        <section class="hero-section animate-on-scroll">
+            <!-- بنر تبلیغاتی -->
+            <div class="promo-banner">
+                <span class="promo-orb promo-orb-1" aria-hidden="true"></span>
+                <span class="promo-orb promo-orb-2" aria-hidden="true"></span>
+                <div class="promo-badge"><i class="fa-solid fa-star"></i> جدید</div>
+                <div class="promo-content">
+                    <span class="promo-eyebrow">مسابقه فصلی مهربان</span>
+                    <h3>مسابقه بزرگ نقاشی</h3>
+                    <p>با جایزه‌های هیجان‌انگیز برای کودکان</p>
+                    <div class="promo-cta-row">
+                        <button class="btn-primary pulse-btn">همین حالا شرکت کن <i class="fa-solid fa-arrow-left"></i></button>
+                        <span class="promo-timer" aria-label="زمان باقی‌مانده">
+                            <i class="fa-regular fa-clock"></i>
+                            <span data-countdown="7">۷ روز</span>
+                        </span>
+                    </div>
+                </div>
+                <img src="https://cdn-icons-png.flaticon.com/512/3112/3112946.png" alt="جام" class="promo-img floating">
+                <div class="promo-shine" aria-hidden="true"></div>
+            </div>
+
+            <!-- اسلایدر -->
+            <div class="slider-container">
+                <div class="slider">
+                    <div class="slide active">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=1400&auto=format&fit=crop" alt="کودک شاد">
+                        <div class="slide-overlay"></div>
+                        <div class="slide-content">
+                            <span class="slide-tag"><i class="fa-solid fa-heart"></i> مهربان</span>
+                            <h2>کودک شاد،</h2>
+                            <h3>آینده روشن...</h3>
+                            <p>با مهربان، هر روز بهتر از دیروز</p>
+                            <div class="slide-cta">
+                                <a href="#" class="slide-btn">شروع کنیم <i class="fa-solid fa-arrow-left"></i></a>
+                                <a href="#" class="slide-btn slide-btn-ghost">بیشتر بدانید</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?q=80&w=1400&auto=format&fit=crop" alt="خانواده">
+                        <div class="slide-overlay"></div>
+                        <div class="slide-content">
+                            <span class="slide-tag"><i class="fa-solid fa-users"></i> همراه خانواده</span>
+                            <h2>در مسیر رشد</h2>
+                            <h3>با مشاوران متخصص</h3>
+                            <p>خدمات منحصر به فرد برای خانواده شما</p>
+                            <div class="slide-cta">
+                                <a href="#" class="slide-btn">رزرو مشاوره <i class="fa-solid fa-arrow-left"></i></a>
+                                <a href="#" class="slide-btn slide-btn-ghost">مشاوران</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-dots" aria-label="انتخاب اسلاید">
+                    <button class="dot active" type="button" aria-label="اسلاید اول" aria-current="true"></button>
+                    <button class="dot" type="button" aria-label="اسلاید دوم" aria-current="false"></button>
+                </div>
+                <div class="slider-progress" aria-hidden="true"><span></span></div>
+            </div>
+        </section>
+
+        <!-- ==================== دسته‌بندی‌ها ==================== -->
+        <section class="categories-section animate-on-scroll">
+            <a href="#" class="cat-card">
+                <span class="cat-glow" aria-hidden="true"></span>
+                <div class="cat-icon bg-blue"><i class="fa-solid fa-user-tie"></i></div>
+                <h3>مشاوره</h3>
+                <p>متخصصان و رزرو نوبت</p>
+                <span class="cat-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+            </a>
+            <a href="#" class="cat-card">
+                <span class="cat-glow" aria-hidden="true"></span>
+                <div class="cat-icon bg-pink"><i class="fa-solid fa-users"></i></div>
+                <h3>جامعه</h3>
+                <p>تجربه‌ها و گفتگوها</p>
+                <span class="cat-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+            </a>
+            <a href="#" class="cat-card">
+                <span class="cat-glow" aria-hidden="true"></span>
+                <div class="cat-icon bg-green"><i class="fa-solid fa-cart-shopping"></i></div>
+                <h3>فروشگاه</h3>
+                <p>محصولات کودک و خانواده</p>
+                <span class="cat-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+            </a>
+            <a href="#" class="cat-card">
+                <span class="cat-glow" aria-hidden="true"></span>
+                <div class="cat-icon bg-purple"><i class="fa-solid fa-play"></i></div>
+                <h3>فیلم آموزشی</h3>
+                <p>یادگیری کوتاه و کاربردی</p>
+                <span class="cat-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+            </a>
+            <a href="#" class="cat-card">
+                <span class="cat-glow" aria-hidden="true"></span>
+                <div class="cat-icon bg-teal"><i class="fa-solid fa-palette"></i></div>
+                <h3>بازی و نقاشی</h3>
+                <p>خلاقیت و سرگرمی</p>
+                <span class="cat-arrow"><i class="fa-solid fa-arrow-left"></i></span>
+            </a>
+        </section>
+
+        <!-- ==================== مشاوران ==================== -->
+        <section class="advisors-section animate-on-scroll">
+            <div class="advisors-list-wrapper">
+                <div class="section-header">
+                    <h2>مشاوران منتخب</h2>
+                    <a href="#" class="view-all">مشاهده همه <i class="fa-solid fa-arrow-left"></i></a>
+                </div>
+                <div class="advisors-grid">
+                    <div class="advisor-card">
+                        <div class="advisor-img-wrapper">
+                            <span class="advisor-ring" aria-hidden="true"></span>
+                            <img src="https://i.pravatar.cc/150?img=47" alt="دکتر سمیه احمدی">
+                            <span class="online-dot" title="آنلاین"></span>
+                        </div>
+                        <h3>دکتر سمیه احمدی</h3>
+                        <p>روانشناس کودک</p>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.8</div>
+                        <button class="btn-outline">رزرو نوبت</button>
+                    </div>
+                    <div class="advisor-card">
+                        <div class="advisor-img-wrapper">
+                            <span class="advisor-ring" aria-hidden="true"></span>
+                            <img src="https://i.pravatar.cc/150?img=68" alt="دکتر علی رضایی">
+                            <span class="online-dot" title="آنلاین"></span>
+                        </div>
+                        <h3>دکتر علی رضایی</h3>
+                        <p>مشاور خانواده</p>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.6</div>
+                        <button class="btn-outline">رزرو نوبت</button>
+                    </div>
+                    <div class="advisor-card">
+                        <div class="advisor-img-wrapper">
+                            <span class="advisor-ring" aria-hidden="true"></span>
+                            <img src="https://i.pravatar.cc/150?img=44" alt="خانم مریم کاظمی">
+                            <span class="online-dot" title="آنلاین"></span>
+                        </div>
+                        <h3>خانم مریم کاظمی</h3>
+                        <p>کارشناس تغذیه</p>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.7</div>
+                        <button class="btn-outline">رزرو نوبت</button>
+                    </div>
+                    <div class="advisor-card">
+                        <div class="advisor-img-wrapper">
+                            <span class="advisor-ring" aria-hidden="true"></span>
+                            <img src="https://i.pravatar.cc/150?img=12" alt="دکتر حسین نادری">
+                            <span class="online-dot" title="آنلاین"></span>
+                        </div>
+                        <h3>دکتر حسین نادری</h3>
+                        <p>روانشناس نوجوان</p>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.5</div>
+                        <button class="btn-outline">رزرو نوبت</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="side-promo-banner">
+                <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=600&auto=format&fit=crop" alt="خانواده سالم">
+                <div class="side-promo-overlay">
+                    <span class="side-promo-tag">ویژه</span>
+                    <h3>خانواده سالم</h3>
+                    <p>جامعه سالم</p>
+                    <span class="side-promo-cta">بیشتر بدانید <i class="fa-solid fa-arrow-left"></i></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== بخش میانی ==================== -->
+        <section class="middle-section animate-on-scroll">
+            <div class="video-today">
+                <div class="section-header">
+                    <h2>محتوای امروز</h2>
+                    <a href="#" class="view-all">آرشیو <i class="fa-solid fa-arrow-left"></i></a>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=900&auto=format&fit=crop" alt="ویدیو">
+                        <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                        <span class="duration">01:00</span>
+                        <span class="video-live">پخش زنده</span>
+                    </div>
+                    <div class="video-info">
+                        <h3>چگونه با کودک خشمگین رفتار کنیم؟</h3>
+                        <p>در این ویدیو، راهکارهای عملی برای مدیریت خشم کودکان را یاد می‌گیرید.</p>
+                        <div class="video-meta">
+                            <span><i class="fa-regular fa-eye"></i> ۲٫۴k</span>
+                            <span><i class="fa-regular fa-clock"></i> ۱۰ دقیقه</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-access-wrapper">
+                <div class="section-header">
+                    <h2>دسترسی سریع</h2>
+                </div>
+                <div class="quick-access-grid">
+                    <a href="#" class="qa-item">
+                        <div class="qa-icon bg-yellow"><i class="fa-solid fa-trophy"></i></div>
+                        <span>مسابقه و آزمون</span>
+                    </a>
+                    <a href="#" class="qa-item">
+                        <div class="qa-icon bg-green-light"><i class="fa-regular fa-calendar-check"></i></div>
+                        <span>تقویم خانواده</span>
+                    </a>
+                    <a href="#" class="qa-item">
+                        <div class="qa-icon bg-blue-light"><i class="fa-solid fa-location-dot"></i></div>
+                        <span>خدمات نزدیک من</span>
+                    </a>
+                    <a href="#" class="qa-item">
+                        <div class="qa-icon bg-purple-light"><i class="fa-solid fa-robot"></i></div>
+                        <span>دستیار هوشمند</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== بخش پایین ==================== -->
+        <section class="bottom-section animate-on-scroll">
+            <div class="idea-box">
+                <div class="idea-header">
+                    <i class="fa-regular fa-lightbulb"></i>
+                    <h2>ایده کلی اپ</h2>
+                </div>
+                <p>مهربان یک اپلیکیشن جامع برای خانواده‌ها و کودکان است؛ جایی که مشاوران، والدین، فروشندگان و تولیدکنندگان محصولات کودک و محتوای آموزشی در یک بستر امن و یکپارچه با هم ارتباط دارند.</p>
+            </div>
+
+            <div class="popular-products">
+                <div class="section-header">
+                    <h2>محبوب‌ترین‌ها</h2>
+                    <a href="#" class="view-all">مشاهده همه <i class="fa-solid fa-arrow-left"></i></a>
+                </div>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1522771930-78848d9293e8?q=80&w=400&auto=format&fit=crop" alt="سرهمی نوزاد">
+                            <span class="product-badge">تخفیف</span>
+                        </div>
+                        <h3>سرهمی نوزاد</h3>
+                        <div class="price-row">
+                            <span class="price">۳۹۵,۰۰۰ تومان</span>
+                            <button class="add-to-cart" type="button" aria-label="افزودن به سبد خرید"><i class="fa-solid fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1559454403-b8fb88521f11?q=80&w=400&auto=format&fit=crop" alt="عروسک پولیشی">
+                            <span class="product-badge">جدید</span>
+                        </div>
+                        <h3>عروسک پولیشی</h3>
+                        <div class="price-row">
+                            <span class="price">۲۳۵,۰۰۰ تومان</span>
+                            <button class="add-to-cart" type="button" aria-label="افزودن به سبد خرید"><i class="fa-solid fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?q=80&w=400&auto=format&fit=crop" alt="غذای کودک">
+                        </div>
+                        <h3>غذای کودک</h3>
+                        <div class="price-row">
+                            <span class="price">۱۴۵,۰۰۰ تومان</span>
+                            <button class="add-to-cart" type="button" aria-label="افزودن به سبد خرید"><i class="fa-solid fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-media">
+                            <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?q=80&w=400&auto=format&fit=crop" alt="کتاب کودک">
+                        </div>
+                        <h3>کتاب کودک</h3>
+                        <div class="price-row">
+                            <span class="price">۹۵,۰۰۰ تومان</span>
+                            <button class="add-to-cart" type="button" aria-label="افزودن به سبد خرید"><i class="fa-solid fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== بنر نقاشی ==================== -->
+        <section class="drawing-banner animate-on-scroll">
+            <div class="drawing-text">
+                <h3>نقاشی کن، خلاق باش!</h3>
+                <p>رنگ‌ها رو کشف کن و دنیای خودت رو بساز.</p>
+                <button class="btn-sm">ورود به بخش بازی و نقاشی <i class="fa-solid fa-arrow-left"></i></button>
+            </div>
+            <div class="drawing-media">
+                <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=600&auto=format&fit=crop" alt="نقاشی کودک">
+                <span class="drawing-float drawing-float-1" aria-hidden="true"><i class="fa-solid fa-paintbrush"></i></span>
+                <span class="drawing-float drawing-float-2" aria-hidden="true"><i class="fa-solid fa-palette"></i></span>
+            </div>
+        </section>
+
+        <!-- ==================== نظرات والدین ==================== -->
+        <section class="testimonials-section animate-on-scroll">
+            <div class="section-header">
+                <h2>نظرات والدین</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <span class="testimonial-quote" aria-hidden="true"><i class="fa-solid fa-quote-right"></i></span>
+                    <p>"مهربان واقعا زندگی ما رو راحت کرده. مشاوره‌های عالی و فروشگاهش محصولات باکیفیتی داره."</p>
+                    <div class="user-info">
+                        <img src="https://i.pravatar.cc/150?img=5" alt="کاربر">
+                        <div><strong>سارا محمدی</strong><span>مادر دو فرزند</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <span class="testimonial-quote" aria-hidden="true"><i class="fa-solid fa-quote-right"></i></span>
+                    <p>"بخش بازی و نقاشی باعث شده پسرم ساعات بیشتری رو با خلاقیت بگذرونه. ممنون از تیم مهربان."</p>
+                    <div class="user-info">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="کاربر">
+                        <div><strong>رضا کریمی</strong><span>پدر</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== فوتر ==================== -->
+    <footer class="main-footer">
+        <div class="footer-aurora" aria-hidden="true"></div>
+        <div class="container footer-content">
+            <div class="footer-col footer-brand">
+                <a href="#" class="logo" aria-label="مهربان">
+                    <span class="logo-mark logo-mark--sm">
+                        <span class="logo-ring"></span>
+                        <i class="fa-solid fa-shapes logo-shape"></i>
+                        <i class="fa-solid fa-heart logo-heart"></i>
+                    </span>
+                    <span class="logo-text">
+                        <span class="logo-title">مهربان</span>
+                    </span>
+                </a>
+                <p>همراه خانواده در مسیر رشد و شکوفایی. با مهربان، زندگی شیرین‌تر می‌شود.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="اینستاگرام"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="تلگرام"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="#" aria-label="واتساپ"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>دسترسی سریع</h4>
+                <ul>
+                    <li><a href="#">مشاوره</a></li>
+                    <li><a href="#">فروشگاه</a></li>
+                    <li><a href="#">فیلم آموزشی</a></li>
+                    <li><a href="#">بازی و نقاشی</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>پشتیبانی</h4>
+                <ul>
+                    <li><a href="#">تماس با ما</a></li>
+                    <li><a href="#">قوانین و مقررات</a></li>
+                    <li><a href="#">حریم خصوصی</a></li>
+                    <li><a href="#">سوالات متداول</a></li>
+                </ul>
+            </div>
+            <div class="footer-col newsletter-col">
+                <h4>خبرنامه</h4>
+                <p>از جدیدترین اخبار و تخفیف‌ها باخبر شوید.</p>
+                <form class="newsletter-input" novalidate>
+                    <input type="email" placeholder="ایمیل شما..." aria-label="ایمیل خبرنامه">
+                    <button type="submit" aria-label="عضویت در خبرنامه"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>تمامی حقوق برای مهربان محفوظ است &copy; ۱۴۰۳</p>
+        </div>
+    </footer>
+
+    <!-- ==================== نوار ناوبری پایین ==================== -->
+    <nav class="bottom-nav" aria-label="ناوبری موبایل">
+        <a href="#" class="nav-item active"><i class="fa-solid fa-house"></i><span>خانه</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-user-tie"></i><span>مشاوره</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-users"></i><span>جامعه</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-cart-shopping"></i><span>فروشگاه</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-play"></i><span>فیلم</span></a>
+        <a href="#" class="nav-item"><i class="fa-solid fa-palette"></i><span>بازی</span></a>
+        <a href="#" class="nav-item"><i class="fa-regular fa-user"></i><span>حساب من</span></a>
+    </nav>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
