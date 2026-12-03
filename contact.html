@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8faff" />
+    <meta name="description" content="تماس با ما | مهربان — همراه خانواده، همراه زندگی" />
+    <title>تماس با ما | مهربان</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="./ASSETS/CSS/style.css" />
+    <link rel="stylesheet" href="./ASSETS/CSS/responsive.css" />
+
+    <style>
+      /* ================= استایل اختصاصی صفحه تماس با ما ================= */
+
+      .contact-hero {
+        position: relative;
+        padding: 70px 0 50px;
+        text-align: center;
+        background:
+          radial-gradient(800px 400px at 50% 0%, rgba(153, 194, 255, 0.2), transparent 70%),
+          radial-gradient(800px 400px at 50% 100%, rgba(255, 132, 186, 0.2), transparent 70%);
+      }
+
+      .contact-hero h1 {
+        font-size: clamp(32px, 4.5vw, 48px);
+        font-weight: 900;
+        margin-bottom: 16px;
+        color: var(--text-dark);
+      }
+
+      .contact-hero h1 span {
+        background: linear-gradient(120deg, var(--blue-deep) 0%, var(--pink) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .contact-hero p {
+        font-size: 16px;
+        color: var(--text-light);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* چیدمان اصلی */
+      .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 30px;
+        padding-bottom: 80px;
+      }
+
+      /* اطلاعات تماس (سمت راست) */
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .info-card {
+        background: #fff;
+        border: 1px solid rgba(153, 194, 255, 0.3);
+        border-radius: 20px;
+        padding: 24px;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+      }
+
+      .info-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+        border-color: rgba(255, 132, 186, 0.4);
+      }
+
+      .info-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        flex-shrink: 0;
+      }
+
+      .icon-pink-bg { background: #ffe0ef; color: var(--pink-deep); }
+      .icon-blue-bg { background: #dce9ff; color: var(--blue-deep); }
+      .icon-purple-bg { background: #f3e8ff; color: #8b5cf6; }
+      .icon-green-bg { background: #e6f7f0; color: #10b981; }
+
+      .info-text h3 {
+        font-size: 15px;
+        font-weight: 800;
+        margin-bottom: 6px;
+        color: var(--text-dark);
+      }
+
+      .info-text p {
+        font-size: 13.5px;
+        color: var(--text-light);
+        line-height: 1.7;
+        margin: 0;
+        direction: ltr;
+        text-align: right;
+      }
+
+      .info-text p.fa-num {
+        direction: rtl;
+      }
+
+      /* فرم تماس (سمت چپ) */
+      .contact-form-wrapper {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 132, 186, 0.3);
+        border-radius: var(--border-radius);
+        padding: 36px;
+        box-shadow: var(--shadow-md);
+      }
+
+      .contact-form-wrapper h2 {
+        font-size: 22px;
+        font-weight: 900;
+        margin-bottom: 8px;
+        color: var(--text-dark);
+      }
+
+      .contact-form-wrapper > p {
+        font-size: 13.5px;
+        color: var(--text-light);
+        margin-bottom: 28px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--text-dark);
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid rgba(153, 194, 255, 0.4);
+        border-radius: 12px;
+        font-family: inherit;
+        font-size: 14px;
+        color: var(--text-dark);
+        background: #fff;
+        transition: var(--transition);
+        box-sizing: border-box;
+      }
+
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: #b0b0b0;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: var(--pink);
+        box-shadow: 0 0 0 3px rgba(255, 132, 186, 0.18);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .contact-submit-btn {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 14px;
+        font-size: 15px;
+        font-weight: 800;
+        color: #fff;
+        background: linear-gradient(135deg, var(--pink), var(--blue-deep));
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 6px 16px rgba(255, 132, 186, 0.35);
+      }
+
+      .contact-submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(255, 132, 186, 0.5);
+        background: linear-gradient(135deg, var(--blue-deep), var(--pink));
+      }
+
+      /* بخش نقشه / بنر پایین */
+      .contact-map-banner {
+        margin-bottom: 80px;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        position: relative;
+        min-height: 300px;
+        background: linear-gradient(135deg, #eef4ff, #ffe9f4);
+        border: 1px solid rgba(153, 194, 255, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 40px;
+      }
+
+      .contact-map-banner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(circle at 20% 30%, rgba(255, 132, 186, 0.3), transparent 40%),
+          radial-gradient(circle at 80% 70%, rgba(153, 194, 255, 0.3), transparent 40%);
+        pointer-events: none;
+      }
+
+      .map-banner-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .map-banner-content i {
+        font-size: 48px;
+        color: var(--pink);
+        margin-bottom: 16px;
+        display: block;
+      }
+
+      .map-banner-content h3 {
+        font-size: 24px;
+        font-weight: 900;
+        color: var(--text-dark);
+        margin-bottom: 8px;
+      }
+
+      .map-banner-content p {
+        font-size: 14.5px;
+        color: var(--text-light);
+        margin: 0 0 16px;
+      }
+
+      .map-banner-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .map-banner-actions a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 20px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 800;
+        transition: var(--transition);
+      }
+
+      .btn-map-primary {
+        background: linear-gradient(135deg, var(--pink), var(--blue-deep));
+        color: #fff;
+        box-shadow: 0 6px 16px rgba(255, 132, 186, 0.35);
+      }
+
+      .btn-map-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(255, 132, 186, 0.5);
+      }
+
+      .btn-map-outline {
+        background: #fff;
+        color: var(--pink-deep);
+        border: 2px solid transparent;
+        background:
+          linear-gradient(#fff, #fff) padding-box,
+          linear-gradient(135deg, var(--pink), var(--blue)) border-box;
+      }
+
+      .btn-map-outline:hover {
+        color: #fff;
+        background: linear-gradient(135deg, var(--pink), var(--blue));
+        transform: translateY(-2px);
+      }
+
+      /* ریسپانسیو */
+      @media (max-width: 900px) {
+        .contact-layout { grid-template-columns: 1fr; }
+        .form-row { grid-template-columns: 1fr; }
+        .contact-form-wrapper { padding: 24px; }
+      }
+
+      @media (max-width: 576px) {
+        .contact-hero { padding: 50px 0 30px; }
+        .contact-map-banner { padding: 28px 20px; }
+        .map-banner-content h3 { font-size: 20px; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==================== هدر ==================== -->
+    <header class="main-header">
+      <div class="header-glow" aria-hidden="true"></div>
+      <div class="container header-inner">
+        <a href="./index.html" class="logo" aria-label="مهربان — خانه">
+          <img src="./ASSETS/IMGS/Logo.png" alt="مهربان — همراه خانواده، همراه زندگی" class="logo-image" />
+        </a>
+
+        <nav class="desktop-nav" aria-label="ناوبری اصلی">
+          <a href="./index.html" class="nav-link"><span>خانه</span></a>
+          <a href="./Consultation/consultation.html" class="nav-link"><span>مشاوره</span></a>
+          <a href="./Society/community.html" class="nav-link"><span>جامعه</span></a>
+          <a href="./Store/store.html" class="nav-link"><span>فروشگاه</span></a>
+          <a href="./Educational-Video/videos.html" class="nav-link"><span>فیلم آموزشی</span></a>
+          <a href="./Play&Painting/play-paint.html" class="nav-link"><span>بازی و نقاشی</span></a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="search-bar desktop-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="جستجو..." aria-label="جستجو" />
+          </div>
+
+          <button class="icon-btn notification-btn" type="button" aria-label="اعلان‌ها" data-auth-only>
+            <i class="fa-regular fa-bell"></i>
+            <span class="badge-dot"></span>
+            <span class="notification-glow" aria-hidden="true"></span>
+          </button>
+
+          <div class="auth-buttons" data-guest-only>
+            <a href="./login.html" class="btn-login">ورود</a>
+            <a href="./register.html" class="btn-register">ثبت نام</a>
+          </div>
+
+          <button class="user-profile" type="button" aria-label="پروفایل کاربر" data-auth-only>
+            <img src="https://i.pravatar.cc/80?img=5" alt="" />
+            <span class="user-name">سارا</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+
+          <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-menu">
+            <span class="menu-toggle-box">
+              <span class="menu-line"></span>
+              <span class="menu-line"></span>
+              <span class="menu-line"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- منوی موبایل -->
+      <nav id="mobile-menu" class="mobile-nav" aria-label="منوی موبایل">
+        <div class="mobile-nav-search">
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="جستجو در مهربان..." aria-label="جستجو" />
+          </div>
+        </div>
+
+        <ul class="mobile-nav-list">
+          <li><a href="./index.html" class="mobile-nav-link">خانه <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Consultation/consultation.html" class="mobile-nav-link">مشاوره <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Society/community.html" class="mobile-nav-link">جامعه <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Store/store.html" class="mobile-nav-link">فروشگاه <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Educational-Video/videos.html" class="mobile-nav-link">فیلم آموزشی <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Play&Painting/play-paint.html" class="mobile-nav-link">بازی و نقاشی <i class="fa-solid fa-chevron-left"></i></a></li>
+        </ul>
+
+        <div class="mobile-nav-auth" data-guest-only>
+          <a href="./login.html" class="btn-login">ورود</a>
+          <a href="./register.html" class="btn-register">ثبت نام</a>
+        </div>
+
+        <div class="mobile-nav-profile" data-auth-only>
+          <img src="https://i.pravatar.cc/80?img=5" alt="" />
+          <div>
+            <div class="user-name">سارا</div>
+            <div class="user-role">عضو مهربان</div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ==================== محتوای اصلی ==================== -->
+    <main class="main-content">
+      <!-- هیرو صفحه تماس -->
+      <section class="contact-hero" aria-label="تماس با ما">
+        <div class="container">
+          <h1>با <span>مهربان</span> در تماس باشید</h1>
+          <p>سوال، پیشنهاد یا انتقادی دارید؟ تیم پشتیبانی مهربان همیشه آماده کمک به شماست. از طریق فرم زیر یا راه‌های ارتباطی با ما در تماس باشید.</p>
+        </div>
+      </section>
+
+      <!-- چیدمان اصلی: اطلاعات + فرم -->
+      <div class="container">
+        <div class="contact-layout">
+          <!-- ستون اطلاعات تماس -->
+          <aside class="contact-info" aria-label="اطلاعات تماس">
+            <div class="info-card">
+              <div class="info-icon icon-pink-bg">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div class="info-text">
+                <h3>تلفن پشتیبانی</h3>
+                <p class="fa-num">۰۲۱-۱۲۳۴۵۶۷۸</p>
+                <p class="fa-num" style="font-size: 12px; margin-top: 4px;">شنبه تا پنجشنبه، ۹ صبح تا ۶ عصر</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon icon-blue-bg">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div class="info-text">
+                <h3>ایمیل</h3>
+                <p>info@mehreban.ir</p>
+                <p style="font-size: 12px; margin-top: 4px; direction: rtl; text-align: right;">پاسخ‌دهی حداکثر تا ۲۴ ساعت</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon icon-purple-bg">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="info-text">
+                <h3>آدرس دفتر مرکزی</h3>
+                <p class="fa-num">تهران، خیابان مهربانی، پلاک ۱۲، طبقه ۳</p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-icon icon-green-bg">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div class="info-text">
+                <h3>واتساپ</h3>
+                <p class="fa-num">۰۹۱۲-۳۴۵-۶۷۸۹</p>
+                <p style="font-size: 12px; margin-top: 4px; direction: rtl; text-align: right;">پاسخگویی سریع در ساعات کاری</p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- ستون فرم تماس -->
+          <section class="contact-form-wrapper" aria-label="فرم تماس">
+            <h2>فرم تماس با ما</h2>
+            <p>فرم زیر را پر کنید و در اسرع وقت با شما تماس خواهیم گرفت.</p>
+
+            <form action="#" method="POST" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name">نام و نام خانوادگی</label>
+                  <input type="text" id="contact-name" name="name" placeholder="مثلاً سارا احمدی" required />
+                </div>
+                <div class="form-group">
+                  <label for="contact-email">ایمیل</label>
+                  <input type="email" id="contact-email" name="email" placeholder="example@email.com" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-phone">شماره تماس</label>
+                  <input type="tel" id="contact-phone" name="phone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" />
+                </div>
+                <div class="form-group">
+                  <label for="contact-subject">موضوع</label>
+                  <select id="contact-subject" name="subject" required>
+                    <option value="" disabled selected>انتخاب کنید...</option>
+                    <option value="support">پشتیبانی فنی</option>
+                    <option value="consult">مشاوره</option>
+                    <option value="suggest">پیشنهاد و انتقاد</option>
+                    <option value="cooperation">همکاری</option>
+                    <option value="other">سایر</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message">پیام شما</label>
+                <textarea id="contact-message" name="message" placeholder="پیام خود را اینجا بنویسید..." required></textarea>
+              </div>
+
+              <button type="submit" class="contact-submit-btn">
+                <i class="fa-solid fa-paper-plane"></i>
+                ارسال پیام
+              </button>
+            </form>
+          </section>
+        </div>
+
+        <!-- بنر نقشه / آدرس -->
+        <section class="contact-map-banner" aria-label="موقعیت مکانی">
+          <div class="map-banner-content">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <h3>ما را روی نقشه پیدا کنید</h3>
+            <p>دفتر مرکزی مهربان — تهران، خیابان مهربانی، پلاک ۱۲</p>
+            <div class="map-banner-actions">
+              <a href="#" class="btn-map-primary">
+                <i class="fa-solid fa-diamond-turn-right"></i>
+                مسیریابی
+              </a>
+              <a href="#" class="btn-map-outline">
+                <i class="fa-solid fa-map"></i>
+                مشاهده روی نقشه
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== فوتر ==================== -->
+    <footer class="main-footer">
+      <div class="footer-aurora" aria-hidden="true"></div>
+      <div class="container footer-content">
+        <div class="footer-col footer-brand">
+          <a href="./index.html" class="logo" aria-label="مهربان">
+            <img src="./ASSETS/IMGS/Logo.png" alt="مهربان — همراه خانواده، همراه زندگی" class="logo-image logo-image--sm" />
+          </a>
+          <p>همراه خانواده در مسیر رشد و شکوفایی. با مهربان، زندگی شیرین‌تر می‌شود.</p>
+        </div>
+        <div class="footer-col">
+          <h4>دسترسی سریع</h4>
+          <ul>
+            <li><a href="./Consultation/consultation.html">مشاوره</a></li>
+            <li><a href="./Store/store.html">فروشگاه</a></li>
+            <li><a href="./Educational-Video/videos.html">فیلم آموزشی</a></li>
+            <li><a href="./Play&Painting/play-paint.html">بازی و نقاشی</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>پشتیبانی</h4>
+          <ul>
+            <li><a href="./contact.html">تماس با ما</a></li>
+            <li><a href="./privacy.html">قوانین و مقررات</a></li>
+            <li><a href="./privacy.html">حریم خصوصی</a></li>
+            <li><a href="./about-us.html">درباره ی ما</a></li>
+          </ul>
+        </div>
+        <div class="footer-col newsletter-col">
+          <h4>خبرنامه</h4>
+          <p>از جدیدترین اخبار و تخفیف‌ها باخبر شوید.</p>
+          <form class="newsletter-input" novalidate>
+            <input type="email" placeholder="ایمیل شما..." aria-label="ایمیل خبرنامه" />
+            <button type="submit" aria-label="عضویت"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-social-section">
+        <div class="footer-social-title">
+          <i class="fa-solid fa-heart"></i> ما را در شبکه‌های اجتماعی دنبال کنید
+        </div>
+        <div class="footer-socials">
+          <a href="#" aria-label="اینستاگرام" class="social-btn social-instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="تلگرام" class="social-btn social-telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" aria-label="واتساپ" class="social-btn social-whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="یوتیوب" class="social-btn social-youtube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="ایکس" class="social-btn social-x"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="لینکدین" class="social-btn social-linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <div class="footer-contact">
+          <a href="tel:02112345678" class="footer-contact-item"><i class="fa-solid fa-phone"></i> ۰۲۱-۱۲۳۴۵۶۷۸</a>
+          <a href="mailto:info@mehreban.ir" class="footer-contact-item"><i class="fa-solid fa-envelope"></i> info@mehreban.ir</a>
+          <a href="#" class="footer-contact-item"><i class="fa-solid fa-location-dot"></i> تهران، خیابان مهربانی</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>تمامی حقوق برای مهربان محفوظ است &copy; ۱۴۰۵</p>
+      </div>
+    </footer>
+
+    <script src="./ASSETS/JS/script.js" defer></script>
+  </body>
+</html>

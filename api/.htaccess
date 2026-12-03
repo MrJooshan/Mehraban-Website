@@ -1,0 +1,16 @@
+# فعال کردن CORS و JSON
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "POST, GET, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>
+
+# جلوگیری از دسترسی مستقیم به config
+<FilesMatch "\.(php)$">
+    <If "%{REQUEST_URI} =~ m#^/api/config/#">
+        Require all denied
+    </If>
+</FilesMatch>
+
+# PHP 8
+AddType application/x-httpd-php .php

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8faff" />
+    <meta name="description" content="قوانین و حریم خصوصی | مهربان" />
+    <title>قوانین و حریم خصوصی | مهربان</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="./ASSETS/CSS/style.css" />
+    <link rel="stylesheet" href="./ASSETS/CSS/responsive.css" />
+    
+    <style>
+        /* استایل اختصاصی صفحه قوانین و حریم خصوصی */
+        .page-hero {
+            position: relative;
+            padding: 60px 0 40px;
+            text-align: center;
+            background:
+                radial-gradient(800px 400px at 50% 0%, rgba(255,132,186,.2), transparent 70%),
+                radial-gradient(800px 400px at 50% 100%, rgba(153,194,255,.2), transparent 70%);
+        }
+
+        .page-hero h1 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 900;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .page-hero h1 span {
+            background: linear-gradient(120deg, var(--pink) 0%, var(--blue-deep) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-hero p {
+            font-size: 15px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* چیدمان دو ستونه (منو کناری + محتوا) */
+        .privacy-layout {
+            display: grid;
+            grid-template-columns: minmax(240px, 1fr) minmax(0, 3.5fr);
+            gap: 30px;
+            padding-bottom: 80px;
+            align-items: start;
+        }
+
+        /* منوی کناری */
+        .privacy-sidebar {
+            position: sticky;
+            top: 110px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(153, 194, 255, 0.3);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .privacy-sidebar h3 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .privacy-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .privacy-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .privacy-nav a i {
+            font-size: 14px;
+            color: var(--blue-deep);
+            transition: var(--transition);
+        }
+
+        .privacy-nav a:hover,
+        .privacy-nav a.active {
+            background: #fff;
+            color: var(--pink-deep);
+            box-shadow: 0 4px 12px rgba(255, 132, 186, 0.15);
+            transform: translateX(-4px);
+        }
+
+        .privacy-nav a:hover i,
+        .privacy-nav a.active i {
+            color: var(--pink);
+        }
+
+        /* محتوای اصلی */
+        .privacy-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* کارت‌های محتوا */
+        .privacy-card {
+            background: #fff;
+            border: 1px solid rgba(153, 194, 255, 0.25);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            scroll-margin-top: 120px; /* برای فاصله از هدر چسبان */
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .privacy-card:hover {
+            border-color: rgba(255, 132, 186, 0.4);
+        }
+
+        .privacy-card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .privacy-card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+        }
+
+        /* رنگ‌های اختصاصی آیکون‌ها */
+        .icon-pink { background: #ffe0ef; color: var(--pink-deep); }
+        .icon-blue { background: #dce9ff; color: var(--blue-deep); }
+        .icon-purple { background: #f3e8ff; color: #8b5cf6; }
+        .icon-green { background: #e6f7f0; color: #10b981; }
+        .icon-orange { background: #fff3e0; color: #f59e0b; }
+
+        .privacy-card-header h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .privacy-card p {
+            font-size: 14.5px;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 16px;
+        }
+
+        .privacy-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .privacy-card ul li {
+            position: relative;
+            padding-right: 28px;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .privacy-card ul li::before {
+            content: "\f00c"; /* FontAwesome check */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 0;
+            top: 2px;
+            color: var(--pink);
+            font-size: 12px;
+            background: #fff1f7;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        /* باکس هشدار / توجه */
+        .privacy-alert {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: #fff9e6;
+            border: 1px solid #ffdf82;
+            border-radius: 16px;
+            padding: 18px;
+            margin-top: 20px;
+        }
+
+        .privacy-alert i {
+            color: #e8b93e;
+            font-size: 20px;
+            margin-top: 2px;
+        }
+
+        .privacy-alert p {
+            margin: 0;
+            font-size: 13.5px;
+            color: #7a5a10;
+            font-weight: 600;
+        }
+
+        /* تاریخ به‌روزرسانی */
+        .last-updated {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        /* ریسپانسیو اختصاصی این صفحه */
+        @media (max-width: 900px) {
+            .privacy-layout {
+                grid-template-columns: 1fr;
+            }
+            .privacy-sidebar {
+                position: static;
+                margin-bottom: 10px;
+            }
+            .privacy-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .privacy-nav a {
+                flex: 1 1 auto;
+                justify-content: center;
+                font-size: 12.5px;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+  </head>
+  <body>
+    <!-- ==================== هدر (دقیقاً مثل صفحه اصلی) ==================== -->
+    <header class="main-header">
+      <div class="header-glow" aria-hidden="true"></div>
+      <div class="container header-inner">
+        <a href="./index.html" class="logo" aria-label="مهربان — خانه">
+          <img src="./ASSETS/IMGS/Logo.png" alt="مهربان — همراه خانواده، همراه زندگی" class="logo-image" />
+        </a>
+
+        <nav class="desktop-nav" aria-label="ناوبری اصلی">
+          <a href="./index.html" class="nav-link"><span>خانه</span></a>
+          <a href="./Consultation/consultation.html" class="nav-link"><span>مشاوره</span></a>
+          <a href="./Society/community.html" class="nav-link"><span>جامعه</span></a>
+          <a href="./Store/store.html" class="nav-link"><span>فروشگاه</span></a>
+          <a href="./Educational-Video/videos.html" class="nav-link"><span>فیلم آموزشی</span></a>
+          <a href="./Play&Painting/play-paint.html" class="nav-link"><span>بازی و نقاشی</span></a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="search-bar desktop-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="جستجو..." aria-label="جستجو" />
+          </div>
+
+          <button class="icon-btn notification-btn" type="button" aria-label="اعلان‌ها" data-auth-only>
+            <i class="fa-regular fa-bell"></i>
+            <span class="badge-dot"></span>
+            <span class="notification-glow" aria-hidden="true"></span>
+          </button>
+
+          <div class="auth-buttons" data-guest-only>
+            <a href="./login.html" class="btn-login">ورود</a>
+            <a href="./register.html" class="btn-register">ثبت نام</a>
+          </div>
+
+          <button class="user-profile" type="button" aria-label="پروفایل کاربر" data-auth-only>
+            <img src="https://i.pravatar.cc/80?img=5" alt="" />
+            <span class="user-name">سارا</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+
+          <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-menu">
+            <span class="menu-toggle-box">
+              <span class="menu-line"></span>
+              <span class="menu-line"></span>
+              <span class="menu-line"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- منوی موبایل -->
+      <nav id="mobile-menu" class="mobile-nav" aria-label="منوی موبایل">
+        <div class="mobile-nav-search">
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="جستجو در مهربان..." aria-label="جستجو" />
+          </div>
+        </div>
+
+        <ul class="mobile-nav-list">
+          <li><a href="./index.html" class="mobile-nav-link">خانه <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Consultation/consultation.html" class="mobile-nav-link">مشاوره <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Society/community.html" class="mobile-nav-link">جامعه <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Store/store.html" class="mobile-nav-link">فروشگاه <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Educational-Video/videos.html" class="mobile-nav-link">فیلم آموزشی <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Play&Painting/play-paint.html" class="mobile-nav-link">بازی و نقاشی <i class="fa-solid fa-chevron-left"></i></a></li>
+        </ul>
+
+        <div class="mobile-nav-auth" data-guest-only>
+          <a href="./login.html" class="btn-login">ورود</a>
+          <a href="./register.html" class="btn-register">ثبت نام</a>
+        </div>
+
+        <div class="mobile-nav-profile" data-auth-only>
+          <img src="https://i.pravatar.cc/80?img=5" alt="" />
+          <div>
+            <div class="user-name">سارا</div>
+            <div class="user-role">عضو مهربان</div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ==================== محتوای اصلی ==================== -->
+    <main class="main-content">
+      
+      <!-- هیرو صفحه -->
+      <section class="page-hero animate-on-scroll">
+        <div class="container">
+          <h1>قوانین و <span>حریم خصوصی</span></h1>
+          <p>شفافیت و امنیت شما، اولویت ماست. لطفاً پیش از استفاده از خدمات مهربان، این شرایط را مطالعه کنید.</p>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="privacy-layout animate-on-scroll">
+          
+          <!-- منوی کناری -->
+          <aside class="privacy-sidebar">
+            <h3>فهرست مطالب</h3>
+            <nav class="privacy-nav">
+              <a href="#intro" class="active"><i class="fa-solid fa-file-contract"></i> مقدمه</a>
+              <a href="#account"><i class="fa-solid fa-user-shield"></i> حساب کاربری</a>
+              <a href="#privacy"><i class="fa-solid fa-lock"></i> حریم خصوصی</a>
+              <a href="#cookies"><i class="fa-solid fa-cookie-bite"></i> کوکی‌ها</a>
+              <a href="#content"><i class="fa-solid fa-copyright"></i> مالکیت معنوی</a>
+              <a href="#rules"><i class="fa-solid fa-scale-balanced"></i> قوانین رفتاری</a>
+              <a href="#changes"><i class="fa-solid fa-arrows-rotate"></i> تغییرات</a>
+            </nav>
+          </aside>
+
+          <!-- محتوای متنی -->
+          <div class="privacy-content">
+            
+            <!-- مقدمه -->
+            <article class="privacy-card" id="intro">
+              <div class="privacy-card-header">
+                <div class="privacy-card-icon icon-blue"><i class="fa-solid fa-file-contract"></i></div>
+                <h2>مقدمه و پذیرش قوانین</h2>
+              </div>
+              <p>به پلتفرم <strong>مهربان</strong> خوش آمدید. مهربان یک پلتفرم جامع برای همراهی خانواده‌ها در مسیر رشد، یادگیری و شادی است. با ثبت‌نام و استفاده از خدمات ما، شما تأیید می‌کنید که این قوانین و شرایط را مطالعه کرده و می‌پذیرید.</p>
+              <p>اگر با هر یک از بندهای این سند موافق نیستید، لطفاً از استفاده از خدمات ما خودداری کنید. این قوانین برای حفظ امنیت، حقوق و تجربه بهتر همه کاربران تدوین شده است.</p>
+            </article>
+
+            <!-- حساب کاربری -->
+            <article class="privacy-card" id="account">
+              <div class="privacy-card-header">
+                <div class="privacy-card-icon icon-pink"><i class="fa-solid fa-user-shield"></i></div>
+                <h2>شرایط حساب کاربری</h2>
+              </div>
+              <p>برای استفاده از بخش‌های تعاملی سایت (مانند شرکت در مسابقات، رزرو مشاوره یا خرید از فروشگاه)، باید یک حساب کاربری ایجاد کنید.</p>
+              <ul>
+                <li>شما مسئول حفظ محرمانگی رمز عبور خود هستید.</li>
+                <li>اطلاعات وارد شده (نام، ایمیل و...) باید صحیح و به‌روز باشد.</li>
+                <li>ایجاد بیش از یک حساب کاربری برای یک فرد با هدف سوءاستفاده ممنوع است.</li>
+                <li>در صورت مشاهده هرگونه فعالیت مشکوک، تیم پشتیبانی ما باید مطلع شود.</li>
+              </ul>
+            </article>
+
+            <!-- حریم خصوصی -->
+            <article class="privacy-card" id="privacy">
+              <div class="privacy-card-header">
+                <div class="privacy-card-icon icon-purple"><i class="fa-solid fa-lock"></i></div>
+                <h2>سیاست حفظ حریم خصوصی</h2>
+              </div>
+              <p>ما در مهربان به حریم خصوصی شما احترام می‌گذاریم. اطلاعاتی که از شما جمع‌آوری می‌کنیم صرفاً برای ارائه بهتر خدمات و بهبود تجربه کاربری شما استفاده می‌شود.</p>
+              <ul>
+                <li>اطلاعات شخصی شما (مانند نام، ایمیل، شماره تماس) هرگز بدون رضایت شما به اشخاص ثالث فروخته نمی‌شود.</li>
+                <li>داده‌های آماری و رفتاری به صورت ناشناس برای بهبود عملکرد پلتفرم استفاده می‌شوند.</li>
+                <li>تمامی اطلاعات در سرورهای امن و رمزنگاری‌شده ذخیره می‌شوند.</li>
+                <li>شما حق درخواست حذف حساب کاربری و اطلاعات خود را در هر زمان دارید.</li>
+              </ul>
+              <div class="privacy-alert">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <p>توجه: هرگز اطلاعات حساسی مانند رمز عبور یا اطلاعات کارت بانکی را در بخش‌های عمومی (مانند نظرات یا چت) به اشتراک نگذارید.</p>
+              </div>
+            </article>
+
+            <!-- کوکی‌ها -->
+            <article class="privacy-card" id="cookies">
+              <div class="privacy-card-header">
+                <div class="privacy-card-icon icon-green"><i class="fa-solid fa-cookie-bite"></i></div>
+                <h2>استفاده از کوکی‌ها</h2>
+              </div>
+              <p>وب‌سایت مهربان از کوکی‌ها (فایل‌های متنی کوچک) برای بهبود تجربه مرور شما استفاده می‌کند. این کوکی‌ها به ما کمک می‌کنند تا تنظیمات شما را به خاطر بسپاریم و محتوای مرتبط‌تری ارائه دهیم.</p>
+              <ul>
+                <li>شما می‌توانید از طریق تنظیمات مرورگر خود، کوکی‌ها را مسدود یا حذف کنید.</li>
+                <li>مسدود کردن کوکی‌ها ممکن است باعث اختلال در برخی از عملکردهای سایت شود.</li>
+              </ul>
+            </article>
+
+            <!-- مالکیت معنوی -->
+            <article class="privacy-card" id="content">
+              <div class="privacy-card-header">
+                <div class="privacy-card-icon icon-orange"><i class="fa-solid fa-copyright"></i></div>
+                <h2>مالکیت معنوی و محتوا</h2>
+              </div>
+              <p>تمامی محتوای ارائه شده در مهربان (شامل متون، تصاویر، ویدیوها، لوگو و گرافیک) متعلق به تیم مهربان یا تولیدکنندگان محتوا است و تحت قوانین کپی‌رایت محافظت می‌شود.</p>
+              <ul>
+                <li>بازنشر، کپی یا استفاده تجاری از محتوای سایت بدون کسب اجازه کتبی ممنوع است.</li>
+                <li>محتوایی که توسط کاربران (مانند تصاویر مسابقه نقاشی) آپلود می‌شود، باید متعلق به خود کاربر باشد.</li>
+                <li>مهربان حق استفاده از آثار ارسالی در مسابقات را برای نمایش در سایت (با ذکر نام کاربر) دارد.</li>
+              </ul>
+            </article>
+
+            <!-- قوانین رفتاری -->
+            <article class="privacy-card" id="rules">
+              <div class="privacy-card-header">
+                <div class="privacy-card-icon icon-pink"><i class="fa-solid fa-scale-balanced"></i></div>
+                <h2>قوانین رفتاری در جامعه کاربران</h2>
+              </div>
+              <p>مهربان بستری برای تعامل مثبت و سازنده خانواده‌هاست. رعایت احترام و ادب در تمام بخش‌ها (نظرات، انجمن‌ها و...) الزامی است.</p>
+              <ul>
+                <li>ارسال هرگونه محتوای توهین‌آمیز، تبعیض‌آمیز یا مغایر با عفت عمومی ممنوع است.</li>
+                <li>تبلیغات ناخواسته (اسپم) و لینک‌های مخرب منجر به مسدود شدن حساب می‌شود.</li>
+                <li>جعل هویت یا تلاش برای دسترسی غیرمجاز به اطلاعات دیگران پیگرد قانونی دارد.</li>
+              </ul>
+            </article>
+
+            <!-- تغییرات -->
+            <article class="privacy-card" id="changes">
+              <div class="privacy-card-header">
+                <div class="privacy-card-icon icon-blue"><i class="fa-solid fa-arrows-rotate"></i></div>
+                <h2>تغییرات در قوانین</h2>
+              </div>
+              <p>تیم مهربان ممکن است این قوانین را در آینده به‌روزرسانی کند. در صورت ایجاد تغییرات مهم، از طریق ایمیل یا اطلاعیه در سایت به شما اطلاع‌رسانی خواهد شد.</p>
+              <p>ادامه استفاده شما از سایت پس از اعمال تغییرات، به معنای پذیرش نسخه جدید قوانین است. پیشنهاد می‌کنیم هر چند وقت یک‌بار این صفحه را مرور کنید.</p>
+            </article>
+
+            <div class="last-updated">
+              <i class="fa-regular fa-clock"></i> آخرین به‌روزرسانی: ۱۵ آذر ۱۴۰۵
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== فوتر (دقیقاً مثل صفحه اصلی) ==================== -->
+    <footer class="main-footer">
+      <div class="footer-aurora" aria-hidden="true"></div>
+      <div class="container footer-content">
+        <div class="footer-col footer-brand">
+          <a href="./index.html" class="logo" aria-label="مهربان">
+            <img src="./ASSETS/IMGS/Logo.png" alt="مهربان — همراه خانواده، همراه زندگی" class="logo-image logo-image--sm" />
+          </a>
+          <p>همراه خانواده در مسیر رشد و شکوفایی. با مهربان، زندگی شیرین‌تر می‌شود.</p>
+        </div>
+        <div class="footer-col">
+          <h4>دسترسی سریع</h4>
+          <ul>
+            <li><a href="./Consultation/consultation.html">مشاوره</a></li>
+            <li><a href="./Store/store.html">فروشگاه</a></li>
+            <li><a href="./Educational-Video/videos.html">فیلم آموزشی</a></li>
+            <li><a href="./Play&Painting/play-paint.html">بازی و نقاشی</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>پشتیبانی</h4>
+          <ul>
+            <li><a href="./contact.html">تماس با ما</a></li>
+            <li><a href="./privacy.html">قوانین و مقررات</a></li>
+            <li><a href="./privacy.html">حریم خصوصی</a></li>
+            <li><a href="./about-us.html">درباره ی ما</a></li>
+          </ul>
+        </div>
+        <div class="footer-col newsletter-col">
+          <h4>خبرنامه</h4>
+          <p>از جدیدترین اخبار و تخفیف‌ها باخبر شوید.</p>
+          <form class="newsletter-input" novalidate>
+            <input type="email" placeholder="ایمیل شما..." aria-label="ایمیل خبرنامه" />
+            <button type="submit" aria-label="عضویت"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-social-section">
+        <div class="footer-social-title">
+          <i class="fa-solid fa-heart"></i> ما را در شبکه‌های اجتماعی دنبال کنید
+        </div>
+        <div class="footer-socials">
+          <a href="#" aria-label="اینستاگرام" class="social-btn social-instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="تلگرام" class="social-btn social-telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" aria-label="واتساپ" class="social-btn social-whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="یوتیوب" class="social-btn social-youtube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="ایکس" class="social-btn social-x"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="لینکدین" class="social-btn social-linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <div class="footer-contact">
+          <a href="tel:02112345678" class="footer-contact-item"><i class="fa-solid fa-phone"></i> ۰۲۱-۱۲۳۴۵۶۷۸</a>
+          <a href="mailto:info@mehreban.ir" class="footer-contact-item"><i class="fa-solid fa-envelope"></i> info@mehreban.ir</a>
+          <a href="#" class="footer-contact-item"><i class="fa-solid fa-location-dot"></i> تهران، خیابان مهربانی</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>تمامی حقوق برای مهربان محفوظ است &copy; ۱۴۰۵</p>
+      </div>
+    </footer>
+
+    <script src="./ASSETS/JS/script.js" defer></script>
+    <script>
+        // اسکریپت کوچک برای فعال شدن لینک منو کناری هنگام اسکرول
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.privacy-card');
+            const navLinks = document.querySelectorAll('.privacy-nav a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (scrollY >= sectionTop - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+  </body>
+</html>

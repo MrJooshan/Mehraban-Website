@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مدیریت محتوا | مهربان</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --primary: #4a5ee5;
+            --primary-light: #eef1ff;
+            --success: #10ac84;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --text: #2c3e50;
+            --text-muted: #6b7a99;
+            --border: #e3ebf5;
+            --bg: #f4f7fc;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Vazirmatn, sans-serif; }
+        body { background: var(--bg); color: var(--text); direction: rtl; min-height: 100vh; }
+
+        /* Layout */
+        .layout { display: flex; min-height: 100vh; }
+        .sidebar {
+            width: 260px; background: #fff; border-left: 1px solid var(--border);
+            padding: 20px 0; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+            box-shadow: 2px 0 20px rgba(20,30,60,.04);
+        }
+        .sidebar-brand {
+            padding: 0 20px 20px; border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+        }
+        .sidebar-brand .logo {
+            width: 38px; height: 38px; border-radius: 11px;
+            background: linear-gradient(135deg, var(--primary), #7c5cff);
+            color: #fff; display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+        }
+        .sidebar-brand h2 { font-size: 15px; color: var(--text); }
+        .sidebar-brand small { font-size: 11px; color: var(--text-muted); }
+
+        .sidebar-nav { padding: 0 10px; }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 14px; border-radius: 10px; cursor: pointer;
+            color: var(--text-muted); font-size: 13px; font-weight: 600;
+            transition: all .15s; margin-bottom: 2px;
+        }
+        .nav-item:hover { background: #f6f8fd; color: var(--primary); }
+        .nav-item.active { background: var(--primary-light); color: var(--primary); }
+        .nav-item i { width: 18px; text-align: center; }
+        .nav-item .count {
+            margin-right: auto; background: var(--primary); color: #fff;
+            font-size: 10px; padding: 1px 7px; border-radius: 8px;
+        }
+
+        .main { flex: 1; padding: 24px 32px; overflow-y: auto; }
+
+        .topbar {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        .topbar h1 { font-size: 22px; font-weight: 800; }
+        .topbar h1 span { color: var(--primary); }
+        .topbar-actions { display: flex; gap: 10px; align-items: center; }
+        .btn {
+            border: none; padding: 10px 16px; border-radius: 10px; cursor: pointer;
+            font-size: 13px; font-weight: 700; display: inline-flex; align-items: center;
+            gap: 7px; transition: all .2s;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: #3d4fd4; }
+        .btn-success { background: var(--success); color: #fff; }
+        .btn-success:hover { background: #0e9472; }
+        .btn-ghost { background: #fff; color: var(--text-muted); border: 1px solid var(--border); }
+        .btn-ghost:hover { background: #f6f8fd; }
+
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+            gap: 14px; margin-bottom: 24px;
+        }
+        .stat-card {
+            background: #fff; border-radius: 14px; padding: 16px 18px;
+            border: 1px solid var(--border); display: flex; align-items: center; gap: 14px;
+        }
+        .stat-card .sc-icon {
+            width: 42px; height: 42px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--primary-light); color: var(--primary); font-size: 18px;
+        }
+        .stat-card .sc-info strong { display: block; font-size: 18px; font-weight: 800; }
+        .stat-card .sc-info span { font-size: 11px; color: var(--text-muted); }
+
+        .card {
+            background: #fff; border-radius: 16px; border: 1px solid var(--border);
+            overflow: hidden; box-shadow: 0 4px 18px rgba(20,30,60,.04);
+        }
+        .card-header {
+            padding: 18px 22px; display: flex; align-items: center;
+            justify-content: space-between; border-bottom: 1px solid var(--border);
+        }
+        .card-header h2 { font-size: 16px; display: flex; align-items: center; gap: 8px; }
+        .card-header h2 i { color: var(--primary); }
+        .card-header .sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+        .search-box {
+            position: relative; display: flex; align-items: center;
+        }
+        .search-box input {
+            padding: 9px 36px 9px 14px; border: 1px solid var(--border);
+            border-radius: 10px; font-size: 13px; font-family: inherit;
+            width: 220px; outline: none; transition: all .2s;
+        }
+        .search-box input:focus { border-color: var(--primary); width: 260px; }
+        .search-box i { position: absolute; right: 13px; color: var(--text-muted); font-size: 13px; }
+
+        table { width: 100%; border-collapse: collapse; }
+        thead th {
+            background: #f8fafd; padding: 12px 16px; text-align: right;
+            font-size: 12px; font-weight: 700; color: var(--text-muted);
+            border-bottom: 1px solid var(--border); white-space: nowrap;
+        }
+        tbody td {
+            padding: 12px 16px; font-size: 13px;
+            border-bottom: 1px solid #f1f5fa; vertical-align: middle;
+        }
+        tbody tr:hover { background: #fafcff; }
+        tbody tr:last-child td { border-bottom: none; }
+
+        .badge {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700;
+        }
+        .badge-yes { background: #e6f7f1; color: var(--success); }
+        .badge-no { background: #fde9e9; color: var(--danger); }
+
+        .thumb {
+            width: 42px; height: 42px; border-radius: 9px;
+            object-fit: cover; background: #eef2f7; border: 1px solid var(--border);
+        }
+        .thumb-placeholder {
+            width: 42px; height: 42px; border-radius: 9px;
+            background: #f4f7fc; color: var(--text-muted);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; border: 1px dashed var(--border);
+        }
+
+        .row-actions { display: flex; gap: 6px; }
+        .btn-icon {
+            width: 32px; height: 32px; border-radius: 8px; border: none;
+            cursor: pointer; display: inline-flex; align-items: center;
+            justify-content: center; font-size: 12px; transition: all .15s;
+        }
+        .btn-icon.edit { background: var(--primary-light); color: var(--primary); }
+        .btn-icon.edit:hover { background: var(--primary); color: #fff; }
+        .btn-icon.del { background: #fde9e9; color: var(--danger); }
+        .btn-icon.del:hover { background: var(--danger); color: #fff; }
+
+        .empty { padding: 60px 20px; text-align: center; color: var(--text-muted); }
+        .empty i { font-size: 40px; opacity: .3; margin-bottom: 12px; display: block; }
+        .empty p { font-size: 14px; font-weight: 600; }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(10,20,40,.55);
+            backdrop-filter: blur(4px); display: none; align-items: center;
+            justify-content: center; z-index: 9999; padding: 20px;
+            animation: fadeIn .2s;
+        }
+        .modal-overlay.open { display: flex; }
+        @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+
+        .modal {
+            background: #fff; border-radius: 18px; max-width: 680px; width: 100%;
+            max-height: 90vh; overflow: hidden; display: flex; flex-direction: column;
+            animation: slideUp .25s cubic-bezier(.175,.885,.32,1.275);
+        }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0 } to { transform: none; opacity: 1 } }
+
+        .modal-header {
+            padding: 18px 24px; border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .modal-header h3 { font-size: 16px; }
+        .modal-header button {
+            background: none; border: none; cursor: pointer;
+            width: 32px; height: 32px; border-radius: 8px;
+            color: var(--text-muted); font-size: 16px;
+        }
+        .modal-header button:hover { background: #f4f7fc; }
+
+        .modal-body { padding: 20px 24px; overflow-y: auto; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .form-grid .full { grid-column: 1 / -1; }
+        .field label {
+            display: block; font-size: 11px; font-weight: 700;
+            color: var(--text-muted); margin-bottom: 6px;
+        }
+        .field input, .field textarea, .field select {
+            width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+            border-radius: 9px; font-family: inherit; font-size: 13px;
+            transition: all .15s; outline: none;
+        }
+        .field input:focus, .field textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+        .field input[readonly] { background: #f4f7fc; color: var(--text-muted); }
+        .field textarea { resize: vertical; min-height: 70px; }
+        .field .check {
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 12px; border: 1px solid var(--border);
+            border-radius: 9px; cursor: pointer;
+        }
+        .field .check input { width: auto; }
+        .field .check span { font-size: 13px; font-weight: 600; }
+
+        .modal-footer {
+            padding: 16px 24px; border-top: 1px solid var(--border);
+            display: flex; gap: 10px; justify-content: flex-start;
+        }
+        .modal-footer .btn { padding: 10px 22px; }
+
+        /* Toast */
+        .toast-container {
+            position: fixed; top: 22px; left: 50%; transform: translateX(-50%);
+            z-index: 10000; display: flex; flex-direction: column; gap: 8px;
+        }
+        .toast {
+            background: #fff; padding: 12px 20px; border-radius: 11px;
+            box-shadow: 0 12px 40px rgba(20,30,60,.18); display: flex;
+            align-items: center; gap: 10px; font-size: 13px; font-weight: 600;
+            animation: toastIn .3s;
+        }
+        .toast.ok { border-right: 4px solid var(--success); color: var(--success); }
+        .toast.err { border-right: 4px solid var(--danger); color: var(--danger); }
+        @keyframes toastIn { from { transform: translateY(-20px); opacity: 0 } to { transform: none; opacity: 1 } }
+
+        .loading { padding: 40px; text-align: center; color: var(--text-muted); }
+        .spinner {
+            width: 32px; height: 32px; border: 3px solid var(--border);
+            border-top-color: var(--primary); border-radius: 50%;
+            animation: spin .8s linear infinite; margin: 0 auto 10px;
+        }
+        @keyframes spin { to { transform: rotate(360deg) } }
+
+        @media (max-width: 768px) {
+            .sidebar { position: fixed; right: -280px; z-index: 100; transition: right .3s; }
+            .sidebar.open { right: 0; }
+            .main { padding: 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .search-box input { width: 140px; }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="logo"><i class="fa-solid fa-sliders"></i></div>
+            <div>
+                <h2>مدیریت محتوا</h2>
+                <small>پنل مهربان</small>
+            </div>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav"></nav>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <h1>مدیریت <span id="currentTableName">اسلایدر</span></h1>
+            <div class="topbar-actions">
+                <button class="btn btn-ghost" onclick="window.location.href='../index.html'">
+                    <i class="fa-solid fa-arrow-left"></i> بازگشت به سایت
+                </button>
+            </div>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2><i class="fa-solid fa-table"></i> <span id="cardTitle">اسلایدر</span></h2>
+                    <div class="sub" id="cardSub">مدیریت رکوردهای این جدول</div>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="جستجو..." />
+                    </div>
+                    <button class="btn btn-success" onclick="openModal(null)">
+                        <i class="fa-solid fa-plus"></i> افزودن
+                    </button>
+                </div>
+            </div>
+            <div id="tableContainer"></div>
+        </div>
+    </main>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modalTitle">افزودن</h3>
+            <button onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="modalForm">
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> ذخیره</button>
+                <button type="button" class="btn btn-ghost" onclick="closeModal()">لغو</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+/* ============================================================
+   Dashboard Config
+   ============================================================ */
+const TABLES = {
+  hero_slides: {
+    label: 'اسلایدر', icon: 'fa-images',
+    fields: [
+      { key:'image_path', label:'مسیر عکس', type:'text', thumb:true },
+      { key:'badge_text', label:'متن بج', type:'text' },
+      { key:'badge_icon', label:'آیکون بج', type:'text', placeholder:'fa-solid fa-fire' },
+      { key:'title', label:'عنوان اصلی', type:'text' },
+      { key:'subtitle', label:'زیرعنوان', type:'text' },
+      { key:'description', label:'توضیحات', type:'textarea', full:true },
+      { key:'primary_btn_text', label:'متن دکمه اول', type:'text' },
+      { key:'primary_btn_link', label:'لینک دکمه اول', type:'text' },
+      { key:'secondary_btn_text', label:'متن دکمه دوم', type:'text' },
+      { key:'secondary_btn_link', label:'لینک دکمه دوم', type:'text' },
+      { key:'sort_order', label:'ترتیب', type:'number' },
+      { key:'is_active', label:'فعال', type:'checkbox' },
+    ],
+    listCols: ['id','image_path','title','badge_text','sort_order','is_active'],
+  },
+  hero_promo: {
+    label: 'تبلیغ هیرو', icon: 'fa-bullhorn',
+    fields: [
+      { key:'tag_text', label:'متن بج', type:'text' },
+      { key:'tag_icon', label:'آیکون', type:'text' },
+      { key:'title', label:'عنوان', type:'text' },
+      { key:'subtitle', label:'زیرعنوان', type:'text' },
+      { key:'cta_text', label:'متن دکمه', type:'text' },
+      { key:'cta_link', label:'لینک دکمه', type:'text' },
+      { key:'countdown_end', label:'پایان شمارش', type:'datetime-local', full:true },
+      { key:'is_active', label:'فعال', type:'checkbox' },
+    ],
+    listCols: ['id','title','subtitle','countdown_end','is_active'],
+  },
+  platform_stats: {
+    label: 'آمار', icon: 'fa-chart-simple',
+    fields: [
+      { key:'stat_key', label:'کلید', type:'text', readonly:true },
+      { key:'label', label:'برچسب', type:'text' },
+      { key:'icon', label:'آیکون', type:'text' },
+      { key:'base_value', label:'مقدار پایه', type:'number' },
+      { key:'display_suffix', label:'پسوند', type:'text', placeholder:'+K' },
+      { key:'sort_order', label:'ترتیب', type:'number' },
+      { key:'is_active', label:'فعال', type:'checkbox' },
+    ],
+    listCols: ['id','stat_key','label','base_value','display_suffix','is_active'],
+  },
+  advisors: {
+    label: 'مشاوران', icon: 'fa-user-doctor',
+    fields: [
+      { key:'fullname', label:'نام کامل', type:'text' },
+      { key:'specialty', label:'تخصص', type:'text' },
+      { key:'avatar', label:'مسیر عکس', type:'text', thumb:true },
+      { key:'rating', label:'امتیاز', type:'number', step:'0.1' },
+      { key:'profile_link', label:'لینک پروفایل', type:'text' },
+      { key:'is_online', label:'آنلاین', type:'checkbox' },
+      { key:'is_featured', label:'منتخب', type:'checkbox' },
+      { key:'sort_order', label:'ترتیب', type:'number' },
+      { key:'is_active', label:'فعال', type:'checkbox' },
+    ],
+    listCols: ['id','avatar','fullname','specialty','rating','is_online','is_featured','is_active'],
+  },
+  today_videos: {
+    label: 'ویدیوی امروز', icon: 'fa-video',
+    fields: [
+      { key:'video_filename', label:'نام فایل (بدون پسوند)', type:'text' },
+      { key:'thumbnail_path', label:'تصویر بندانگشتی', type:'text', thumb:true },
+      { key:'title', label:'عنوان', type:'text' },
+      { key:'description', label:'توضیحات', type:'textarea', full:true },
+      { key:'duration', label:'مدت (01:00)', type:'text' },
+      { key:'is_live', label:'پخش زنده', type:'checkbox' },
+      { key:'author_name', label:'نام نویسنده', type:'text' },
+      { key:'author_avatar', label:'عکس نویسنده', type:'text' },
+      { key:'author_role', label:'سمت نویسنده', type:'text' },
+      { key:'is_active', label:'فعال', type:'checkbox' },
+    ],
+    listCols: ['id','thumbnail_path','video_filename','title','duration','is_live','is_active'],
+  },
+};
+
+const API = '../api/admin-content.php';
+let activeTable = 'hero_slides';
+let currentRows = [];
+
+/* ---------- Sidebar ---------- */
+function buildSidebar() {
+  const nav = document.getElementById('sidebarNav');
+  nav.innerHTML = Object.entries(TABLES).map(([t, c]) => `
+    <div class="nav-item ${t === activeTable ? 'active' : ''}" data-table="${t}">
+      <i class="fa-solid ${c.icon}"></i>
+      <span>${c.label}</span>
+    </div>
+  `).join('');
+  nav.querySelectorAll('.nav-item').forEach(el => {
+    el.onclick = () => switchTable(el.dataset.table);
+  });
+}
+
+function switchTable(t) {
+  activeTable = t;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.table === t));
+  document.getElementById('currentTableName').textContent = TABLES[t].label;
+  document.getElementById('cardTitle').textContent = TABLES[t].label;
+  document.getElementById('searchInput').value = '';
+  loadTable(t);
+}
+
+/* ---------- Load ---------- */
+async function loadTable(t) {
+  const wrap = document.getElementById('tableContainer');
+  wrap.innerHTML = '<div class="loading"><div class="spinner"></div>در حال بارگذاری...</div>';
+  try {
+    const res = await fetch(`${API}?action=list&table=${t}`, { credentials: 'include' });
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); }
+    catch (e) {
+      console.error('[API raw]', text);
+      throw new Error('پاسخ نامعتبر از سرور — config.php را بررسی کنید');
+    }
+    if (!data.success) throw new Error((data.message || 'خطا') + (data.debug ? ' — ' + data.debug : ''));
+    currentRows = data.data || [];
+    renderTable(t);
+    updateStats();
+  } catch (e) {
+    wrap.innerHTML = `<div class="empty"><i class="fa-solid fa-triangle-exclamation"></i><p>خطا: ${e.message}</p></div>`;
+  }
+}
+
+function renderTable(t) {
+  const cfg = TABLES[t];
+  const wrap = document.getElementById('tableContainer');
+  const q = (document.getElementById('searchInput').value || '').toLowerCase();
+  let rows = currentRows;
+  if (q) {
+    rows = rows.filter(r => Object.values(r).some(v => String(v || '').toLowerCase().includes(q)));
+  }
+  if (!rows.length) {
+    wrap.innerHTML = '<div class="empty"><i class="fa-solid fa-folder-open"></i><p>داده‌ای وجود ندارد</p></div>';
+    return;
+  }
+  const cols = cfg.listCols;
+  const thumbField = cfg.fields.find(f => f.thumb);
+  wrap.innerHTML = `<table>
+    <thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}<th>عملیات</th></tr></thead>
+    <tbody>${rows.map(r => `<tr>
+      ${cols.map(c => {
+        const v = r[c];
+        if (c === 'is_active' || c === 'is_online' || c === 'is_featured') {
+          return `<td><span class="badge ${v ? 'badge-yes' : 'badge-no'}">${v ? '✓ فعال' : '✗ غیرفعال'}</span></td>`;
+        }
+        if (thumbField && c === thumbField.key) {
+          return v
+            ? `<td><img class="thumb" src="${v}" onerror="this.style.display='none'"></td>`
+            : `<td><div class="thumb-placeholder"><i class="fa-solid fa-image"></i></div></td>`;
+        }
+        return `<td>${v ?? '—'}</td>`;
+      }).join('')}
+      <td><div class="row-actions">
+        <button class="btn-icon edit" onclick='editRow(${JSON.stringify(r).replace(/'/g, "&#39;")})'><i class="fa-solid fa-pen"></i></button>
+        <button class="btn-icon del" onclick='deleteRow(${JSON.stringify(r).replace(/'/g, "&#39;")})'><i class="fa-solid fa-trash"></i></button>
+      </div></td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+function updateStats() {
+  const g = document.getElementById('statsGrid');
+  g.innerHTML = `
+    <div class="stat-card">
+      <div class="sc-icon"><i class="fa-solid fa-database"></i></div>
+      <div class="sc-info"><strong>${currentRows.length}</strong><span>رکورد در ${TABLES[activeTable].label}</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-icon"><i class="fa-solid fa-circle-check"></i></div>
+      <div class="sc-info"><strong>${currentRows.filter(r => r.is_active == 1).length}</strong><span>فعال</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="sc-icon"><i class="fa-solid fa-layer-group"></i></div>
+      <div class="sc-info"><strong>${Object.keys(TABLES).length}</strong><span>جدول محتوا</span></div>
+    </div>
+  `;
+}
+
+/* ---------- Modal ---------- */
+function openModal(row) {
+  const cfg = TABLES[activeTable];
+  const isEdit = !!row;
+  document.getElementById('modalTitle').textContent = (isEdit ? 'ویرایش' : 'افزودن') + ' — ' + cfg.label;
+  const body = document.getElementById('modalBody');
+
+  body.innerHTML = `<div class="form-grid">${cfg.fields.map(f => {
+    const val = isEdit ? (row[f.key] ?? '') : '';
+    const full = f.full ? 'full' : '';
+    let input;
+    if (f.type === 'textarea') input = `<textarea name="${f.key}" ${f.readonly?'readonly':''}>${val}</textarea>`;
+    else if (f.type === 'checkbox') return `<div class="field ${full}"><label>${f.label}</label><label class="check"><input type="checkbox" name="${f.key}" ${val?'checked':''}><span>${f.label}</span></label></div>`;
+    else if (f.type === 'datetime-local') {
+      const dt = val ? new Date(val).toISOString().slice(0,16) : '';
+      input = `<input type="datetime-local" name="${f.key}" value="${dt}">`;
+    } else {
+      input = `<input type="${f.type}" name="${f.key}" value="${val ?? ''}" ${f.readonly?'readonly':''} ${f.step?`step="${f.step}"`:''} placeholder="${f.placeholder||''}">`;
+    }
+    return `<div class="field ${full}"><label>${f.label}</label>${input}</div>`;
+  }).join('')}</div>`;
+
+  document.getElementById('modalForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const payload = {};
+    cfg.fields.forEach(f => {
+      if (f.type === 'checkbox') payload[f.key] = e.target.querySelector(`[name="${f.key}"]`).checked ? 1 : 0;
+      else payload[f.key] = fd.get(f.key) || null;
+    });
+    payload.__action = isEdit ? 'update' : 'create';
+    payload.__table = activeTable;
+    if (isEdit) payload.id = row.id;
+
+    try {
+      const res = await fetch(API, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        credentials:'include', body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message);
+      toast('ذخیره شد', 'ok');
+      closeModal();
+      loadTable(activeTable);
+    } catch (err) { toast('خطا: ' + err.message, 'err'); }
+  };
+
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function editRow(row) { openModal(row); }
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+async function deleteRow(row) {
+  if (!confirm('حذف شود؟')) return;
+  try {
+    const res = await fetch(API, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      credentials:'include', body: JSON.stringify({ __action:'delete', __table:activeTable, id: row.id })
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message);
+    toast('حذف شد', 'ok');
+    loadTable(activeTable);
+  } catch (e) { toast('خطا: ' + e.message, 'err'); }
+}
+
+function toast(msg, type) {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.innerHTML = `<i class="fa-solid ${type==='ok'?'fa-check-circle':'fa-circle-exclamation'}"></i> ${msg}`;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+document.getElementById('searchInput').addEventListener('input', () => renderTable(activeTable));
+
+/* bootstrap */
+buildSidebar();
+loadTable(activeTable);
+</script>
+</body>
+</html>

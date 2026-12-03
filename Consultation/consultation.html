@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8faff" />
+  <meta name="description" content="مشاوره | مهربان" />
+  <title>مشاوره | مهربان</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../ASSETS/CSS/style.css" />
+  <link rel="stylesheet" href="../ASSETS/CSS/responsive.css" />
+  <link rel="stylesheet" href="../ASSETS/CSS/header-dropdown.css" />
+  <link rel="stylesheet" href="./ASSETS/CSS/consultation.css" />
+</head>
+<body>
+  <!-- هدر مشترک -->
+  <div id="site-header"></div>
+
+  <main class="consultation-container">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <h1 class="consult-hero-title">به بخش <span>مشاوره مهربان</span> خوش آمدید</h1>
+      <p class="consult-hero-subtitle" style="margin: 0 auto 24px;">متخصصان و روانشناسان ما آماده کمک به شما و خانواده‌تان هستند.</p>
+      <a href="./my-appointments.html" class="btn-consult-outline" style="width: auto; display: inline-flex; padding: 14px 40px; text-decoration: none;">
+        <i class="fa-solid fa-calendar-check"></i> نوبت‌های من
+      </a>
+    </div>
+
+    <!-- بخش جستجو و فیلتر -->
+    <h2 class="section-header" style="margin-top: 40px;"><span>جستجو و فیلتر مشاوران</span></h2>
+    <div class="filter-bar">
+      <input type="text" class="filter-input" placeholder="نام مشاور را جستجو کنید..." aria-label="جستجوی نام مشاور">
+      <select class="filter-select" aria-label="انتخاب تخصص">
+        <option value="">همه تخصص‌ها</option>
+        <option value="child">روانشناس کودک</option>
+        <option value="family">مشاور خانواده</option>
+        <option value="nutrition">کارشناس تغذیه</option>
+      </select>
+      <button class="btn-consult-primary" style="width: auto;"><i class="fa-solid fa-filter"></i> اعمال فیلتر</button>
+    </div>
+
+    <!-- لیست مشاوران -->
+    <h2 class="section-header"><span>مشاوران مورد علاقه</span></h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+      <div class="advisor-card">
+        <img src="https://i.pravatar.cc/150?img=47" class="advisor-avatar" alt="دکتر سمیه احمدی">
+        <h3 class="advisor-name">دکتر سمیه احمدی</h3>
+        <p class="advisor-specialty">روانشناس کودک</p>
+        <div class="advisor-rating"><i class="fa-solid fa-star"></i> 4.8</div>
+        <a href="./advisor-profile.html" class="btn-consult-outline">مشاهده پروفایل</a>
+      </div>
+      <div class="advisor-card">
+        <img src="https://i.pravatar.cc/150?img=68" class="advisor-avatar" alt="دکتر علی رضایی">
+        <h3 class="advisor-name">دکتر علی رضایی</h3>
+        <p class="advisor-specialty">مشاور خانواده</p>
+        <div class="advisor-rating"><i class="fa-solid fa-star"></i> 4.6</div>
+        <a href="./advisor-profile.html" class="btn-consult-outline">مشاهده پروفایل</a>
+      </div>
+      <div class="advisor-card">
+        <img src="https://i.pravatar.cc/150?img=44" class="advisor-avatar" alt="خانم مریم کاظمی">
+        <h3 class="advisor-name">خانم مریم کاظمی</h3>
+        <p class="advisor-specialty">کارشناس تغذیه</p>
+        <div class="advisor-rating"><i class="fa-solid fa-star"></i> 4.7</div>
+        <a href="./advisor-profile.html" class="btn-consult-outline">مشاهده پروفایل</a>
+      </div>
+      <div class="advisor-card">
+        <img src="https://i.pravatar.cc/150?img=12" class="advisor-avatar" alt="دکتر حسین نادری">
+        <h3 class="advisor-name">دکتر حسین نادری</h3>
+        <p class="advisor-specialty">روانشناس نوجوان</p>
+        <div class="advisor-rating"><i class="fa-solid fa-star"></i> 4.5</div>
+        <a href="./advisor-profile.html" class="btn-consult-outline">مشاهده پروفایل</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- فوتر مشترک -->
+  <div id="site-footer"></div>
+
+  <!-- اسکریپت‌ها -->
+  <script src="../ASSETS/JS/header.js"></script>
+  <script src="../ASSETS/JS/auth-guard.js"></script>
+  <script src="../ASSETS/JS/script.js" defer></script>
+</body>
+</html>

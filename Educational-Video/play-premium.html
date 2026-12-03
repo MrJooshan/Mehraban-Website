@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8faff" />
+    <title>پخش محتوای ویژه | فیلم و آموزش مهربان</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="../ASSETS/CSS/style.css" />
+    <link rel="stylesheet" href="../ASSETS/CSS/responsive.css" />
+    <link rel="stylesheet" href="./ASSETS/CSS/video-style.css" />
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-glow" aria-hidden="true"></div>
+        <div class="container header-inner">
+            <a href="../index.html" class="logo" aria-label="مهربان — خانه">
+                <img src="../ASSETS/IMGS/Logo.png" alt="مهربان" class="logo-image" />
+            </a>
+            <nav class="desktop-nav" aria-label="ناوبری اصلی">
+                <a href="../index.html" class="nav-link"><span>خانه</span></a>
+                <a href="../Consultation/consultation.html" class="nav-link"><span>مشاوره</span></a>
+                <a href="../Society/community.html" class="nav-link"><span>جامعه</span></a>
+                <a href="../Store/store.html" class="nav-link"><span>فروشگاه</span></a>
+                <a href="./videos.html" class="nav-link active"><span>فیلم آموزشی</span></a>
+                <a href="#" class="nav-link"><span>بازی و نقاشی</span></a>
+            </nav>
+            <div class="header-actions">
+                <div class="search-bar desktop-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="جستجو..." aria-label="جستجو" />
+                </div>
+                <button class="icon-btn notification-btn" type="button" aria-label="اعلان‌ها" data-auth-only>
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge-dot"></span>
+                    <span class="notification-glow" aria-hidden="true"></span>
+                </button>
+                <div class="auth-buttons" data-guest-only>
+                    <a href="../login.html" class="btn-login">ورود</a>
+                    <a href="../register.html" class="btn-register">ثبت نام</a>
+                </div>
+                <button class="user-profile" type="button" aria-label="پروفایل کاربر" data-auth-only>
+                    <img src="https://i.pravatar.cc/80?img=5" alt="" />
+                    <span class="user-name">سارا</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-menu">
+                    <span class="menu-toggle-box">
+                        <span class="menu-line"></span>
+                        <span class="menu-line"></span>
+                        <span class="menu-line"></span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <nav id="mobile-menu" class="mobile-nav" aria-label="منوی موبایل">
+            <div class="mobile-nav-search">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="جستجو در مهربان..." aria-label="جستجو" />
+                </div>
+            </div>
+            <ul class="mobile-nav-list">
+                <li><a href="../index.html" class="mobile-nav-link">خانه <i class="fa-solid fa-chevron-left"></i></a></li>
+                <li><a href="../Consultation/consultation.html" class="mobile-nav-link">مشاوره <i class="fa-solid fa-chevron-left"></i></a></li>
+                <li><a href="../Society/community.html" class="mobile-nav-link">جامعه <i class="fa-solid fa-chevron-left"></i></a></li>
+                <li><a href="../Store/store.html" class="mobile-nav-link">فروشگاه <i class="fa-solid fa-chevron-left"></i></a></li>
+                <li><a href="./videos.html" class="mobile-nav-link active">فیلم آموزشی <i class="fa-solid fa-chevron-left"></i></a></li>
+                <li><a href="#" class="mobile-nav-link">بازی و نقاشی <i class="fa-solid fa-chevron-left"></i></a></li>
+            </ul>
+            <div class="mobile-nav-auth" data-guest-only>
+                <a href="../login.html" class="btn-login">ورود</a>
+                <a href="../register.html" class="btn-register">ثبت نام</a>
+            </div>
+            <div class="mobile-nav-profile" data-auth-only>
+                <img src="https://i.pravatar.cc/80?img=5" alt="" />
+                <div>
+                    <div class="user-name">سارا</div>
+                    <div class="user-role">عضو مهربان</div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="video-container container">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <div style="background: #2ecc71; color: #fff; padding: 12px 20px; border-radius: 12px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700;">
+                <i class="fa-solid fa-check-circle"></i> پرداخت با موفقیت انجام شد. دسترسی شما فعال است.
+            </div>
+
+            <!-- پخش ویدئو -->
+            <div class="video-player-wrapper">
+                <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=1200&h=675&fit=crop" alt="پیش‌نمایش ویدئو" />
+                <div class="video-player-controls">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <div class="controls-row">
+                        <div class="controls-left">
+                            <button class="control-btn"><i class="fa-solid fa-play"></i></button>
+                            <button class="control-btn"><i class="fa-solid fa-volume-high"></i></button>
+                            <span style="font-size: 12px;">۰۰:۰۰ / ۰۸:۴۵</span>
+                        </div>
+                        <div class="controls-right">
+                            <button class="control-btn"><i class="fa-solid fa-closed-captioning"></i></button>
+                            <button class="control-btn"><i class="fa-solid fa-gear"></i></button>
+                            <button class="control-btn"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-detail-info">
+                <h1>رژیم غذایی سالم برای کودکان</h1>
+                <div class="video-detail-meta">
+                    <span><i class="fa-solid fa-eye"></i> ۸۵۰ بازدید</span>
+                    <span><i class="fa-regular fa-calendar"></i> ۵ روز پیش</span>
+                    <span><i class="fa-solid fa-crown" style="color: #f1c40f;"></i> محتوای ویژه</span>
+                </div>
+                <p class="video-description">
+                    در این ویدیوی ویژه، کارشناس تغذیه مهربان به بررسی اصول تغذیه سالم برای کودکان در سنین مختلف می‌پردازد و برنامه‌های غذایی متنوعی را ارائه می‌دهد.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-aurora" aria-hidden="true"></div>
+        <div class="container footer-content">
+            <div class="footer-col footer-brand">
+                <a href="../index.html" class="logo" aria-label="مهربان">
+                    <img src="../ASSETS/IMGS/Logo.png" alt="مهربان" class="logo-image logo-image--sm" />
+                </a>
+                <p>همراه خانواده در مسیر رشد و شکوفایی. با مهربان، زندگی شیرین‌تر می‌شود.</p>
+            </div>
+            <div class="footer-col">
+                <h4>دسترسی سریع</h4>
+                <ul>
+                    <li><a href="../Consultation/consultation.html">مشاوره</a></li>
+                    <li><a href="../Store/store.html">فروشگاه</a></li>
+                    <li><a href="./videos.html">فیلم آموزشی</a></li>
+                    <li><a href="#">بازی و نقاشی</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>پشتیبانی</h4>
+                <ul>
+                    <li><a href="../contact.html">تماس با ما</a></li>
+                    <li><a href="../privacy.html">قوانین و مقررات</a></li>
+                    <li><a href="../privacy.html">حریم خصوصی</a></li>
+                    <li><a href="../about-us.html">درباره ی ما</a></li>
+                </ul>
+            </div>
+            <div class="footer-col newsletter-col">
+                <h4>خبرنامه</h4>
+                <p>از جدیدترین اخبار و تخفیف‌ها باخبر شوید.</p>
+                <form class="newsletter-input" novalidate>
+                    <input type="email" placeholder="ایمیل شما..." aria-label="ایمیل خبرنامه" />
+                    <button type="submit" aria-label="عضویت"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-social-section">
+            <div class="footer-social-title">
+                <i class="fa-solid fa-heart"></i> ما را در شبکه‌های اجتماعی دنبال کنید
+            </div>
+            <div class="footer-socials">
+                <a href="#" aria-label="اینستاگرام" class="social-btn social-instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="تلگرام" class="social-btn social-telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" aria-label="واتساپ" class="social-btn social-whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#" aria-label="یوتیوب" class="social-btn social-youtube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" aria-label="ایکس" class="social-btn social-x"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" aria-label="لینکدین" class="social-btn social-linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+            <div class="footer-contact">
+                <a href="tel:02112345678" class="footer-contact-item"><i class="fa-solid fa-phone"></i> ۰۲۱-۱۲۳۴۵۶۷۸</a>
+                <a href="mailto:info@mehreban.ir" class="footer-contact-item"><i class="fa-solid fa-envelope"></i> info@mehreban.ir</a>
+                <a href="#" class="footer-contact-item"><i class="fa-solid fa-location-dot"></i> تهران، خیابان مهربانی</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>تمامی حقوق برای مهربان محفوظ است &copy; ۱۴۰۵</p>
+        </div>
+    </footer>
+
+    <script src="../ASSETS/JS/script.js" defer></script>
+</body>
+</html>

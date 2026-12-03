@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8faff" />
+  <title>نوبت‌های من | مهربان</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="../ASSETS/CSS/style.css" />
+  <link rel="stylesheet" href="../ASSETS/CSS/responsive.css" />
+  <link rel="stylesheet" href="../ASSETS/CSS/header-dropdown.css" />
+  <link rel="stylesheet" href="./ASSETS/CSS/consultation.css" />
+  <style>
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(61,58,92,0.45); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px;
+      animation: fadeIn 0.2s ease;
+    }
+    .modal-backdrop.open { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal-box {
+      background: var(--white); border-radius: var(--border-radius); width: 100%; max-width: 560px;
+      max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); padding: 28px;
+      animation: slideUp 0.3s ease; position: relative;
+    }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-close {
+      position: absolute; top: 16px; left: 16px; width: 36px; height: 36px; border-radius: 50%;
+      border: none; background: var(--primary-light); color: var(--pink-deep); cursor: pointer;
+      display: grid; place-items: center; font-size: 16px; transition: var(--transition);
+    }
+    .modal-close:hover { background: var(--pink-soft); transform: rotate(90deg); }
+    .modal-title { font-size: 18px; font-weight: 800; color: var(--text-dark); margin-bottom: 20px; }
+    .payment-form .form-group { margin-bottom: 16px; }
+    .payment-form .filter-input { width: 100%; }
+    .video-placeholder { width: 100%; height: 350px; background: #1e1e2d; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; margin-bottom: 20px; position: relative; overflow: hidden; }
+    .video-placeholder::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(255,132,186,0.15), transparent 70%); }
+    .video-controls { position: absolute; bottom: 20px; left: 20px; right: 20px; display: flex; justify-content: center; gap: 16px; }
+    .video-btn { width: 50px; height: 50px; border-radius: 50%; border: none; cursor: pointer; display: grid; place-items: center; font-size: 18px; color: #fff; transition: var(--transition); }
+    .video-btn:hover { transform: scale(1.1); }
+    .btn-red { background: #ef4444; }
+    .btn-gray { background: rgba(255,255,255,0.2); backdrop-filter: blur(4px); }
+    .success-icon-wrap { width: 90px; height: 90px; background: #e6f7f0; color: #10b981; border-radius: 50%; display: grid; place-items: center; font-size: 40px; margin: 0 auto 24px; }
+    @keyframes badgeBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  </style>
+</head>
+<body>
+  <!-- ==================== هدر مشترک (تزریق از header.js) ==================== -->
+  <div id="site-header"></div>
+
+  <main class="consultation-container" style="max-width: 900px;">
+    <h1 class="consult-hero-title" style="margin-bottom: 30px;">نوبت‌های من</h1>
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <!-- نوبت اول: تایید شده -->
+      <div class="detail-card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 20px;">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <img src="https://i.pravatar.cc/150?img=47" style="width: 60px; height: 60px; border-radius: 50%;">
+          <div><h3 style="margin: 0; font-size: 16px;">دکتر سمیه احمدی</h3><p style="margin: 4px 0 0; font-size: 13px; color: var(--text-light);">شنبه ۱۵ آذر - ساعت ۱۰:۰۰</p></div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <span style="background: #e6f7f0; color: #10b981; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">تایید شده</span>
+          <button class="btn-consult-outline" style="width: auto; padding: 8px 16px; font-size: 13px;" data-open-details="1">جزئیات</button>
+        </div>
+      </div>
+      <!-- نوبت دوم: انجام شده -->
+      <div class="detail-card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 20px; opacity: 0.7;">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <img src="https://i.pravatar.cc/150?img=68" style="width: 60px; height: 60px; border-radius: 50%;">
+          <div><h3 style="margin: 0; font-size: 16px;">دکتر علی رضایی</h3><p style="margin: 4px 0 0; font-size: 13px; color: var(--text-light);">شنبه ۱ آذر - ساعت ۱۴:۳۰</p></div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <span style="background: #f3f4f6; color: #6b7280; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;">انجام شده</span>
+          <button class="btn-consult-outline" style="width: auto; padding: 8px 16px; font-size: 13px;" data-open-details="2">جزئیات</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== مودال جزئیات نوبت ==================== -->
+  <div class="modal-backdrop" id="detailsModal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close-modal="detailsModal" aria-label="بستن"><i class="fa-solid fa-xmark"></i></button>
+      <h2 class="modal-title">جزئیات نوبت</h2>
+      <div class="booking-summary" style="margin-bottom: 24px;">
+        <div class="booking-summary-row"><span>مشاور:</span> <span id="detailAdvisor">دکتر سمیه احمدی</span></div>
+        <div class="booking-summary-row"><span>تاریخ:</span> <span id="detailDate">شنبه ۱۵ آذر</span></div>
+        <div class="booking-summary-row"><span>ساعت:</span> <span id="detailTime">۱۰:۰۰ صبح</span></div>
+        <div class="booking-summary-row"><span>وضعیت:</span> <span id="detailStatus" style="color: #10b981;">تایید شده</span></div>
+        <div class="booking-summary-row"><span>شماره پیگیری:</span> <span id="detailTracking">MK-1403-8574</span></div>
+      </div>
+      <div style="background: #fff1f7; border-radius: 12px; padding: 16px; margin-bottom: 24px; border: 1px solid rgba(255,132,186,0.3);">
+        <p style="margin: 0; font-size: 13.5px; color: var(--pink-deep);"><i class="fa-solid fa-circle-info"></i> در صورت نیاز به لغو یا تغییر نوبت، حداقل ۲۴ ساعت قبل از زمان جلسه اقدام کنید.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <button class="btn-consult-primary" style="background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 6px 16px rgba(16,185,129,0.35);" data-open-session="1" type="button"><i class="fa-solid fa-video"></i> شروع جلسه مشاوره</button>
+        <button class="btn-consult-outline" style="border-color: #ffb0c9; color: #e85a97;" data-cancel-appointment="1" type="button"><i class="fa-solid fa-xmark"></i> لغو نوبت</button>
+        <button class="btn-consult-outline" data-reschedule-appointment="1" type="button"><i class="fa-solid fa-clock-rotate-left"></i> تغییر زمان نوبت</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== مودال جلسه ویدیویی ==================== -->
+  <div class="modal-backdrop" id="sessionModal">
+    <div class="modal-box" role="dialog" aria-modal="true" style="max-width: 700px;">
+      <button class="modal-close" data-close-modal="sessionModal" aria-label="بستن"><i class="fa-solid fa-xmark"></i></button>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+        <h2 class="modal-title" style="margin-bottom: 0;">جلسه مشاوره آنلاین</h2>
+        <div style="background: #ffe0ef; color: var(--pink-deep); padding: 6px 16px; border-radius: 20px; font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 8px;">
+          <span style="width: 8px; height: 8px; background: var(--pink-deep); border-radius: 50%; animation: badgeBlink 1.5s infinite;"></span> در حال ضبط
+        </div>
+      </div>
+      <div class="video-placeholder">
+        <i class="fa-solid fa-video" style="font-size: 60px; margin-bottom: 16px; opacity: 0.5;"></i>
+        <h2 style="font-size: 20px; margin-bottom: 8px;">در حال اتصال به جلسه...</h2>
+        <p style="font-size: 14px; opacity: 0.7;">لطفاً منتظر بمانید تا مشاور به جلسه متصل شود.</p>
+        <div class="video-controls">
+          <button class="video-btn btn-red" title="قطع تماس" data-close-modal="sessionModal"><i class="fa-solid fa-phone-slash"></i></button>
+          <button class="video-btn btn-gray" title="قطع میکروفون"><i class="fa-solid fa-microphone-slash"></i></button>
+          <button class="video-btn btn-gray" title="قطع دوربین"><i class="fa-solid fa-video-slash"></i></button>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 14px; font-weight: 700; color: var(--text-dark);"><i class="fa-regular fa-clock" style="color: var(--blue-deep);"></i> زمان باقی‌مانده: ۴۵:۰۰</span>
+        <button class="btn-consult-outline" style="width: auto; padding: 8px 16px; font-size: 13px;" data-close-modal="sessionModal">بازگشت به جزئیات</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== مودال پرداخت ==================== -->
+  <div class="modal-backdrop" id="paymentModal">
+    <div class="modal-box" role="dialog" aria-modal="true" style="max-width: 500px;">
+      <button class="modal-close" data-close-modal="paymentModal" aria-label="بستن"><i class="fa-solid fa-xmark"></i></button>
+      <div style="text-align: center; margin-bottom: 24px;">
+        <i class="fa-solid fa-credit-card" style="font-size: 48px; color: var(--pink); margin-bottom: 16px;"></i>
+        <h2 style="font-size: 20px; color: var(--text-dark); margin-bottom: 8px;">پرداخت آنلاین</h2>
+        <p style="font-size: 13px; color: var(--text-light);">برای تکمیل رزرو، هزینه مشاوره را پرداخت کنید.</p>
+      </div>
+      <div class="booking-summary"><div class="booking-summary-row"><span>مبلغ قابل پرداخت:</span> <span>۲۵۰,۰۰۰ تومان</span></div></div>
+      <form class="payment-form" id="paymentForm">
+        <div class="form-group"><label>شماره کارت:</label><input type="text" class="filter-input" style="direction: ltr; text-align: left;" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19"></div>
+        <div style="display: flex; gap: 16px;">
+          <div class="form-group" style="flex: 1;"><label>تاریخ انقضا:</label><input type="text" class="filter-input" style="direction: ltr; text-align: left;" placeholder="MM/YY" maxlength="5"></div>
+          <div class="form-group" style="flex: 1;"><label>CVV2:</label><input type="text" class="filter-input" style="direction: ltr; text-align: left;" placeholder="123" maxlength="4"></div>
+        </div>
+        <button type="submit" class="btn-consult-primary" style="width: 100%;">پرداخت و ثبت نهایی</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== مودال موفقیت ==================== -->
+  <div class="modal-backdrop" id="successModal">
+    <div class="modal-box" role="dialog" aria-modal="true" style="max-width: 500px; text-align: center;">
+      <button class="modal-close" data-close-modal="successModal" aria-label="بستن"><i class="fa-solid fa-xmark"></i></button>
+      <div class="success-icon-wrap"><i class="fa-solid fa-check"></i></div>
+      <h2 class="modal-title" style="margin-bottom: 12px;">نوبت شما با موفقیت ثبت شد!</h2>
+      <p style="color: var(--text-light); margin-bottom: 32px;">جزئیات نوبت برای شما پیامک شد. از اینکه مهربان را انتخاب کردید سپاسگزاریم.</p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn-consult-primary" style="width: auto; padding: 14px 30px;" data-close-modal="successModal" type="button">مشاهده نوبت‌های من</button>
+        <a href="../index.html" class="btn-consult-outline" style="width: auto; padding: 14px 30px; text-decoration: none;">بازگشت به خانه</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== فوتر مشترک (تزریق از header.js) ==================== -->
+  <div id="site-footer"></div>
+
+  <!-- ==================== اسکریپت‌ها ==================== -->
+  <script src="../ASSETS/JS/header.js"></script>
+  <script src="../ASSETS/JS/auth-guard.js"></script>
+  <script src="../ASSETS/JS/script.js" defer></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- ابزار مودال ---------- */
+      function openModal(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeModal(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('open');
+        if (!document.querySelector('.modal-backdrop.open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      /* ---------- بستن با data-close-modal ---------- */
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeModal(btn.getAttribute('data-close-modal'));
+        });
+      });
+
+      /* ---------- بستن با کلیک روی backdrop ---------- */
+      document.querySelectorAll('.modal-backdrop').forEach(function (bd) {
+        bd.addEventListener('click', function (e) {
+          if (e.target === bd) closeModal(bd.id);
+        });
+      });
+
+      /* ---------- بستن با ESC ---------- */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(function (bd) {
+            closeModal(bd.id);
+          });
+        }
+      });
+
+      /* ---------- داده‌های نوبت‌ها ---------- */
+      var APPOINTMENTS = {
+        '1': {
+          advisor:  'دکتر سمیه احمدی',
+          date:     'شنبه ۱۵ آذر',
+          time:     '۱۰:۰۰ صبح',
+          status:   'تایید شده',
+          color:    '#10b981',
+          tracking: 'MK-1403-8574',
+        },
+        '2': {
+          advisor:  'دکتر علی رضایی',
+          date:     'شنبه ۱ آذر',
+          time:     '۱۴:۳۰',
+          status:   'انجام شده',
+          color:    '#6b7280',
+          tracking: 'MK-1403-5521',
+        },
+      };
+
+      /* ---------- جزئیات نوبت ---------- */
+      document.querySelectorAll('[data-open-details]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-open-details');
+          var data = APPOINTMENTS[key] || APPOINTMENTS['1'];
+
+          var elAdvisor  = document.getElementById('detailAdvisor');
+          var elDate     = document.getElementById('detailDate');
+          var elTime     = document.getElementById('detailTime');
+          var elStatus   = document.getElementById('detailStatus');
+          var elTracking = document.getElementById('detailTracking');
+
+          if (elAdvisor)  elAdvisor.textContent  = data.advisor;
+          if (elDate)     elDate.textContent     = data.date;
+          if (elTime)     elTime.textContent     = data.time;
+          if (elStatus) {
+            elStatus.textContent = data.status;
+            elStatus.style.color = data.color;
+          }
+          if (elTracking) elTracking.textContent = data.tracking;
+
+          openModal('detailsModal');
+        });
+      });
+
+      /* ---------- شروع جلسه از داخل جزئیات ---------- */
+      document.querySelectorAll('[data-open-session]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeModal('detailsModal');
+          openModal('sessionModal');
+        });
+      });
+
+      /* ---------- لغو نوبت ---------- */
+      document.querySelectorAll('[data-cancel-appointment]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (confirm('آیا از لغو این نوبت مطمئن هستید؟')) {
+            closeModal('detailsModal');
+            if (window.showToast) {
+              window.showToast('نوبت شما لغو شد', 'success');
+            }
+          }
+        });
+      });
+
+      /* ---------- تغییر زمان نوبت ---------- */
+      document.querySelectorAll('[data-reschedule-appointment]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeModal('detailsModal');
+          if (window.showToast) {
+            window.showToast('برای تغییر زمان به صفحه مشاوره بروید', 'info');
+          }
+          setTimeout(function () {
+            window.location.href = './consultation.html';
+          }, 1200);
+        });
+      });
+
+      /* ---------- پرداخت (شبیه‌سازی) ---------- */
+      var payForm = document.getElementById('paymentForm');
+      if (payForm) {
+        payForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          closeModal('paymentModal');
+          openModal('successModal');
+        });
+      }
+
+      /* ---------- اگر با ?pay=1 باز شد، مودال پرداخت را باز کن ---------- */
+      if (new URLSearchParams(window.location.search).get('pay') === '1') {
+        openModal('paymentModal');
+      }
+    })();
+  </script>
+</body>
+</html>

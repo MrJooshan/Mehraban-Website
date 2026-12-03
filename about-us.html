@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8faff" />
+    <meta name="description" content="درباره مهربان | همراه خانواده در مسیر رشد" />
+    <title>درباره ما | مهربان</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="./ASSETS/CSS/style.css" />
+    <link rel="stylesheet" href="./ASSETS/CSS/responsive.css" />
+    
+    <style>
+        /* ================= استایل اختصاصی صفحه درباره ما ================= */
+        
+        /* هیرو */
+        .about-hero {
+            position: relative;
+            padding: 80px 0 60px;
+            text-align: center;
+            background:
+                radial-gradient(800px 400px at 50% 0%, rgba(255,132,186,.2), transparent 70%),
+                radial-gradient(800px 400px at 50% 100%, rgba(153,194,255,.2), transparent 70%);
+            overflow: hidden;
+        }
+
+        .about-hero h1 {
+            font-size: clamp(32px, 4.5vw, 48px);
+            font-weight: 900;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .about-hero h1 span {
+            background: linear-gradient(120deg, var(--pink) 0%, var(--blue-deep) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .about-hero p {
+            font-size: 16px;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.9;
+        }
+
+        /* بخش داستان ما */
+        .story-section {
+            padding: 40px 0 80px;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .story-text h2 {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            position: relative;
+            padding-right: 16px;
+        }
+        
+        .story-text h2::before {
+            content: '';
+            position: absolute;
+            right: 0; top: 50%; transform: translateY(-50%);
+            width: 5px; height: 28px;
+            background: linear-gradient(180deg, var(--pink), var(--blue));
+            border-radius: 5px;
+        }
+
+        .story-text p {
+            font-size: 15px;
+            line-height: 2;
+            color: #555;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .story-image {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            aspect-ratio: 4/3;
+            border: 4px solid #fff;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(255,132,186,.3), transparent);
+        }
+
+        /* بخش ارزش‌ها */
+        .values-section {
+            padding: 60px 0 80px;
+            background: linear-gradient(180deg, #f8faff 0%, #fff4fa 50%, #f8faff 100%);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title-center {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title-center h2 {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .section-title-center p {
+            font-size: 15px;
+            color: var(--text-light);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .value-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(153, 194, 255, 0.3);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(255, 132, 186, 0.5);
+            background: #fff;
+        }
+
+        .value-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            display: grid;
+            place-items: center;
+            font-size: 28px;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+
+        .icon-pink-bg { background: #ffe0ef; color: var(--pink-deep); }
+        .icon-blue-bg { background: #dce9ff; color: var(--blue-deep); }
+        .icon-purple-bg { background: #f3e8ff; color: #8b5cf6; }
+
+        .value-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .value-card p {
+            font-size: 13.5px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* بخش آمار */
+        .stats-section {
+            padding: 60px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 30px 20px;
+            background: #fff;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .stat-box:hover {
+            transform: scale(1.03);
+            border-color: var(--pink);
+        }
+
+        .stat-box i {
+            font-size: 32px;
+            color: var(--pink);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .stat-box h3 {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .stat-box p {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 900px) {
+            .story-grid { grid-template-columns: 1fr; }
+            .values-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .story-image { order: -1; } /* عکس بالا در موبایل */
+        }
+        @media (max-width: 576px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+  </head>
+  <body>
+    <!-- ==================== هدر ==================== -->
+    <header class="main-header">
+      <div class="header-glow" aria-hidden="true"></div>
+      <div class="container header-inner">
+        <a href="./index.html" class="logo" aria-label="مهربان — خانه">
+          <img src="./ASSETS/IMGS/Logo.png" alt="مهربان — همراه خانواده، همراه زندگی" class="logo-image" />
+        </a>
+
+        <nav class="desktop-nav" aria-label="ناوبری اصلی">
+          <a href="./index.html" class="nav-link"><span>خانه</span></a>
+          <a href="./Consultation/consultation.html" class="nav-link"><span>مشاوره</span></a>
+          <a href="./Society/community.html" class="nav-link"><span>جامعه</span></a>
+          <a href="./Store/store.html" class="nav-link"><span>فروشگاه</span></a>
+          <a href="./Educational-Video/videos.html" class="nav-link"><span>فیلم آموزشی</span></a>
+          <a href="./Play&Painting/play-paint.html" class="nav-link"><span>بازی و نقاشی</span></a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="search-bar desktop-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="جستجو..." aria-label="جستجو" />
+          </div>
+
+          <button class="icon-btn notification-btn" type="button" aria-label="اعلان‌ها" data-auth-only>
+            <i class="fa-regular fa-bell"></i>
+            <span class="badge-dot"></span>
+            <span class="notification-glow" aria-hidden="true"></span>
+          </button>
+
+          <div class="auth-buttons" data-guest-only>
+            <a href="./login.html" class="btn-login">ورود</a>
+            <a href="./register.html" class="btn-register">ثبت نام</a>
+          </div>
+
+          <button class="user-profile" type="button" aria-label="پروفایل کاربر" data-auth-only>
+            <img src="https://i.pravatar.cc/80?img=5" alt="" />
+            <span class="user-name">سارا</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+
+          <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-menu">
+            <span class="menu-toggle-box">
+              <span class="menu-line"></span>
+              <span class="menu-line"></span>
+              <span class="menu-line"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- منوی موبایل -->
+      <nav id="mobile-menu" class="mobile-nav" aria-label="منوی موبایل">
+        <div class="mobile-nav-search">
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="جستجو در مهربان..." aria-label="جستجو" />
+          </div>
+        </div>
+
+        <ul class="mobile-nav-list">
+          <li><a href="./index.html" class="mobile-nav-link">خانه <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Consultation/consultation.html" class="mobile-nav-link">مشاوره <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Society/community.html" class="mobile-nav-link">جامعه <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Store/store.html" class="mobile-nav-link">فروشگاه <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Educational-Video/videos.html" class="mobile-nav-link">فیلم آموزشی <i class="fa-solid fa-chevron-left"></i></a></li>
+          <li><a href="./Play&Painting/play-paint.html" class="mobile-nav-link">بازی و نقاشی <i class="fa-solid fa-chevron-left"></i></a></li>
+        </ul>
+
+        <div class="mobile-nav-auth" data-guest-only>
+          <a href="./login.html" class="btn-login">ورود</a>
+          <a href="./register.html" class="btn-register">ثبت نام</a>
+        </div>
+
+        <div class="mobile-nav-profile" data-auth-only>
+          <img src="https://i.pravatar.cc/80?img=5" alt="" />
+          <div>
+            <div class="user-name">سارا</div>
+            <div class="user-role">عضو مهربان</div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ==================== محتوای اصلی ==================== -->
+    <main class="main-content">
+      
+      <!-- هیرو -->
+      <section class="about-hero animate-on-scroll">
+        <div class="container">
+          <h1>درباره <span>مهربان</span></h1>
+          <p>ما باور داریم که هر خانواده شایسته بهترین‌هاست. مهربان با هدف ایجاد بستری امن، آموزنده و شاد برای رشد همه اعضای خانواده شکل گرفته است.</p>
+        </div>
+      </section>
+
+      <!-- داستان ما -->
+      <section class="story-section">
+        <div class="container">
+          <div class="story-grid animate-on-scroll">
+            <div class="story-text">
+              <h2>داستان ما</h2>
+              <p>مهربان در سال ۱۴۰۰ با یک ایده ساده آغاز شد: چگونه می‌توانیم به والدین کمک کنیم تا فرزندانی شادتر و سالم‌تر تربیت کنند؟ از آن روز تاکنون، ما مسیری پر از یادگیری، رشد و افتخار را طی کرده‌ایم.</p>
+              <p>امروز مهربان به یک پلتفرم جامع تبدیل شده است که خدمات مشاوره تخصصی، فروشگاه محصولات کودک، ویدیوهای آموزشی و مسابقات خلاقانه را در یک جا ارائه می‌دهد. ما مفتخریم که میزبان هزاران خانواده ایرانی هستیم.</p>
+              <p>هدف ما ساختن جامعه‌ای است که در آن هر کودک بتواند با شادی و امنیت رشد کند و هر والدین ابزارهای لازم برای این مسیر را در اختیار داشته باشد.</p>
+            </div>
+            <div class="story-image">
+              <!-- تصویر خانواده -->
+              <img src="./ASSETS/IMGS/Family-IMG.png" alt="خانواده مهربان" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ارزش‌های ما -->
+      <section class="values-section">
+        <div class="container animate-on-scroll">
+          <div class="section-title-center">
+            <h2>ارزش‌های ما</h2>
+            <p>اصولی که ما را در مسیر همراهی با خانواده‌ها هدایت می‌کنند</p>
+          </div>
+          
+          <div class="values-grid">
+            <div class="value-card">
+              <div class="value-icon icon-pink-bg"><i class="fa-solid fa-heart"></i></div>
+              <h3>مهربانی و احترام</h3>
+              <p>ما به هر کاربر با احترام و مهربانی برخورد می‌کنیم و محیطی امن و صمیمی برای همه ایجاد کرده‌ایم.</p>
+            </div>
+            <div class="value-card">
+              <div class="value-icon icon-blue-bg"><i class="fa-solid fa-shield-check"></i></div>
+              <h3>اعتماد و امنیت</h3>
+              <p>حفظ حریم خصوصی و امنیت اطلاعات کاربران، اولویت اصلی ماست و در بالاترین سطح انجام می‌شود.</p>
+            </div>
+            <div class="value-card">
+              <div class="value-icon icon-purple-bg"><i class="fa-solid fa-lightbulb"></i></div>
+              <h3>نوآوری و خلاقیت</h3>
+              <p>ما همواره به دنبال راه‌های جدید و خلاقانه برای ارائه تجربه‌ای متفاوت و لذت‌بخش هستیم.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- آمار -->
+      <section class="stats-section">
+        <div class="container animate-on-scroll">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <i class="fa-solid fa-users"></i>
+              <h3>+۵۰ هزار</h3>
+              <p>کاربر فعال</p>
+            </div>
+            <div class="stat-box">
+              <i class="fa-solid fa-trophy"></i>
+              <h3>+۸۰۰</h3>
+              <p>مسابقه برگزار شده</p>
+            </div>
+            <div class="stat-box">
+              <i class="fa-solid fa-palette"></i>
+              <h3>+۱ میلیون</h3>
+              <p>اثر ثبت شده</p>
+            </div>
+            <div class="stat-box">
+              <i class="fa-solid fa-user-doctor"></i>
+              <h3>+۵۰</h3>
+              <p>مشاور متخصص</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== فوتر ==================== -->
+    <footer class="main-footer">
+      <div class="footer-aurora" aria-hidden="true"></div>
+      <div class="container footer-content">
+        <div class="footer-col footer-brand">
+          <a href="./index.html" class="logo" aria-label="مهربان">
+            <img src="./ASSETS/IMGS/Logo.png" alt="مهربان — همراه خانواده، همراه زندگی" class="logo-image logo-image--sm" />
+          </a>
+          <p>همراه خانواده در مسیر رشد و شکوفایی. با مهربان، زندگی شیرین‌تر می‌شود.</p>
+        </div>
+        <div class="footer-col">
+          <h4>دسترسی سریع</h4>
+          <ul>
+            <li><a href="./Consultation/consultation.html">مشاوره</a></li>
+            <li><a href="./Store/store.html">فروشگاه</a></li>
+            <li><a href="./Educational-Video/videos.html">فیلم آموزشی</a></li>
+            <li><a href="./Play&Painting/play-paint.html">بازی و نقاشی</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>پشتیبانی</h4>
+          <ul>
+            <li><a href="./contact.html">تماس با ما</a></li>
+            <li><a href="./privacy.html">قوانین و مقررات</a></li>
+            <li><a href="./privacy.html">حریم خصوصی</a></li>
+            <li><a href="./about-us.html">درباره ی من</a></li>
+          </ul>
+        </div>
+        <div class="footer-col newsletter-col">
+          <h4>خبرنامه</h4>
+          <p>از جدیدترین اخبار و تخفیف‌ها باخبر شوید.</p>
+          <form class="newsletter-input" novalidate>
+            <input type="email" placeholder="ایمیل شما..." aria-label="ایمیل خبرنامه" />
+            <button type="submit" aria-label="عضویت"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-social-section">
+        <div class="footer-social-title">
+          <i class="fa-solid fa-heart"></i> ما را در شبکه‌های اجتماعی دنبال کنید
+        </div>
+        <div class="footer-socials">
+          <a href="#" aria-label="اینستاگرام" class="social-btn social-instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="تلگرام" class="social-btn social-telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" aria-label="واتساپ" class="social-btn social-whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="یوتیوب" class="social-btn social-youtube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="ایکس" class="social-btn social-x"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="لینکدین" class="social-btn social-linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+        <div class="footer-contact">
+          <a href="tel:02112345678" class="footer-contact-item"><i class="fa-solid fa-phone"></i> ۰۲۱-۱۲۳۴۵۶۷۸</a>
+          <a href="mailto:info@mehreban.ir" class="footer-contact-item"><i class="fa-solid fa-envelope"></i> info@mehreban.ir</a>
+          <a href="#" class="footer-contact-item"><i class="fa-solid fa-location-dot"></i> تهران، خیابان مهربانی</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>تمامی حقوق برای مهربان محفوظ است &copy; ۱۴۰۵</p>
+      </div>
+    </footer>
+
+    <script src="./ASSETS/JS/script.js" defer></script>
+  </body>
+</html>

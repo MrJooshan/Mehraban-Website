@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود | مهربان</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="./ASSETS/CSS/style.css" />
+    <link rel="stylesheet" href="./ASSETS/CSS/auth.css" />
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-form-side">
+            <div class="auth-form-wrapper">
+                <div class="auth-header-anim">
+                    <h1 class="auth-title">خوش برگشتی 👋</h1>
+                    <p class="auth-subtitle">وارد حساب کاربری‌ات شو و به دنیای مهربان برگرد</p>
+                </div>
+
+                <form id="login-form" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="login-email">ایمیل</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input type="email" id="login-email" class="form-input with-icon" placeholder="example@mehreban.ir" required autocomplete="email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="login-password">رمز عبور</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="login-password" class="form-input with-icon" placeholder="••••••••" required autocomplete="current-password">
+                            <button type="button" class="toggle-password" data-target="login-password" aria-label="نمایش رمز">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="auth-row-between">
+                        <label class="remember-me">
+                            <input type="checkbox" id="remember-me">
+                            <span>مرا به خاطر بسپار</span>
+                        </label>
+                        <a href="#" class="forgot-link">فراموشی رمز؟</a>
+                    </div>
+
+                    <button type="submit" class="auth-btn">
+                        <span class="btn-text">ورود به حساب</span>
+                        <i class="fa-solid fa-arrow-left btn-arrow"></i>
+                    </button>
+                </form>
+
+                <div class="auth-divider">یا ادامه با</div>
+
+                <div class="auth-socials">
+                    <button type="button" class="social-login-btn">
+                        <i class="fa-brands fa-google icon-google"></i>
+                        <span>گوگل</span>
+                    </button>
+                    <button type="button" class="social-login-btn">
+                        <i class="fa-brands fa-apple icon-apple"></i>
+                        <span>اپل</span>
+                    </button>
+                </div>
+
+                <div class="auth-footer-text">
+                    حساب کاربری نداری؟ <a href="./register.html">همین حالا ثبت‌نام کن</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-image-side">
+            <div class="auth-image-content">
+                <div class="welcome-badge">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>دنیای مهربان</span>
+                </div>
+                <h2>دوباره به خانه خوش آمدی</h2>
+                <p>با مهربان، هر روز یک قدم به خانواده‌ای شادتر و آگاه‌تر نزدیک‌تر می‌شوی.</p>
+
+                <div class="auth-features">
+                    <div class="feature-box">
+                        <div class="feature-box-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="feature-box-text">
+                            <h4>امنیت تضمین‌شده</h4>
+                            <p>اطلاعات شما با استانداردهای جهانی محافظت می‌شود</p>
+                        </div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-box-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="feature-box-text">
+                            <h4>دسترسی سریع</h4>
+                            <p>در کسری از ثانیه به همه خدمات دسترسی داشته باش</p>
+                        </div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-box-icon"><i class="fa-solid fa-headset"></i></div>
+                        <div class="feature-box-text">
+                            <h4>پشتیبانی ۲۴/۷</h4>
+                            <p>تیم مهربان همیشه آماده پاسخگویی به توست</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./ASSETS/JS/auth-guard.js"></script>
+    <script src="./ASSETS/JS/login.js"></script>
+</body>
+</html>
