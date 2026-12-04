@@ -4,33 +4,20 @@
  * اتصال به پایگاه داده + توابع احراز هویت
  * =====================================================
  */
+
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/session.php';
 
-// ---- اتصال PDO ----
+// ---- اتصال PDO با استفاده از تابع db() که در config.php ساختید ----
 $pdo = null;
-$dbError = null;
-
 try {
-    $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=' . DB_CHARSET;
-    $pdo = new PDO($dsn, DB_USER, DB_PASS, [
-        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES   => false,
-        PDO::ATTR_PERSISTENT         => false,
-    ]);
-} catch (PDOException $e) {
-    $dbError = $e->getMessage();
-    error_log('[DB ERROR] ' . $dbError);
-
-    // پاسخ JSON برای API
+    // استفاده از تابع Singleton برای جلوگیری از اتصال تکراری
+    $pdo = db();
+} catch (Throwable $e) {
+    error_log('[DB ERROR] ' . $e->getMessage());
     header('Content-Type: application/json; charset=utf-8');
     http_response_code(500);
-
-    $debug = (APP_ENV === 'development')
-        ? ['debug' => $dbError]
-        : [];
-
+    $debug = (defined('APP_ENV') && APP_ENV === 'development') ? ['debug' => $e->getMessage()] : [];
     echo json_encode(array_merge([
         'success' => false,
         'message' => 'خطای اتصال به پایگاه داده',

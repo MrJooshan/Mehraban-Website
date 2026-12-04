@@ -5,6 +5,16 @@
  * =====================================================
  */
 
+// ---- هدرهای CORS ----
+header('Access-Control-Allow-Origin: http://localhost');
+header('Access-Control-Allow-Credentials: true');
+header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    exit(0);
+}
+
 // ---- تنظیمات پایگاه داده ----
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'mehraban');
@@ -13,11 +23,11 @@ define('DB_PASS', '');
 define('DB_CHARSET', 'utf8mb4');
 
 // ---- تنظیمات Session ----
-define('SESSION_LIFETIME', 60 * 60 * 24 * 30); // ۳۰ روز
-define('SESSION_REGEN_INTERVAL', 1800);        // ۳۰ دقیقه
+define('SESSION_LIFETIME', 60 * 60 * 24 * 30);
+define('SESSION_REGEN_INTERVAL', 1800);
 
 // ---- محیط ----
-define('APP_ENV', 'development'); // 'production' در سرور واقعی
+define('APP_ENV', 'development');
 
 // ---- نمایش خطاها ----
 if (APP_ENV === 'development') {
@@ -36,8 +46,6 @@ date_default_timezone_set('Asia/Tehran');
  * =====================================================
  * اتصال به پایگاه داده (Singleton)
  * =====================================================
- * @return PDO
- * @throws RuntimeException
  */
 function db(): PDO
 {
@@ -58,13 +66,10 @@ function db(): PDO
         ]);
     } catch (PDOException $e) {
         error_log('[DB ERROR] ' . $e->getMessage());
-
-        // پاسخ JSON استاندارد
         if (!headers_sent()) {
             header('Content-Type: application/json; charset=utf-8');
             http_response_code(500);
         }
-
         $payload = ['success' => false, 'message' => 'خطای اتصال به پایگاه داده'];
         if (APP_ENV === 'development') {
             $payload['debug'] = $e->getMessage();

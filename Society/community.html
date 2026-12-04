@@ -13,14 +13,13 @@
     <link rel="stylesheet" href="./ASSETS/CSS/society-style.css" />
 </head>
 <body>
-    <!-- ====== هدر (کپی شده از صفحه اصلی) ====== -->
+    <!-- ====== هدر ====== -->
     <header class="main-header">
         <div class="header-glow" aria-hidden="true"></div>
         <div class="container header-inner">
             <a href="../index.html" class="logo" aria-label="مهربان — خانه">
                 <img src="../ASSETS/IMGS/Logo.png" alt="مهربان" class="logo-image" />
             </a>
-
             <nav class="desktop-nav" aria-label="ناوبری اصلی">
                 <a href="../index.html" class="nav-link"><span>خانه</span></a>
                 <a href="../Consultation/consultation.html" class="nav-link"><span>مشاوره</span></a>
@@ -29,30 +28,25 @@
                 <a href="#" class="nav-link"><span>فیلم آموزشی</span></a>
                 <a href="#" class="nav-link"><span>بازی و نقاشی</span></a>
             </nav>
-
             <div class="header-actions">
                 <div class="search-bar desktop-search">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <input type="text" placeholder="جستجو..." aria-label="جستجو" />
                 </div>
-
                 <button class="icon-btn notification-btn" type="button" aria-label="اعلان‌ها" data-auth-only>
                     <i class="fa-regular fa-bell"></i>
                     <span class="badge-dot"></span>
                     <span class="notification-glow" aria-hidden="true"></span>
                 </button>
-
                 <div class="auth-buttons" data-guest-only>
                     <a href="../login.html" class="btn-login">ورود</a>
                     <a href="../register.html" class="btn-register">ثبت نام</a>
                 </div>
-
                 <button class="user-profile" type="button" aria-label="پروفایل کاربر" data-auth-only>
                     <img src="https://i.pravatar.cc/80?img=5" alt="" />
                     <span class="user-name">سارا</span>
                     <i class="fa-solid fa-chevron-down"></i>
                 </button>
-
                 <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-menu">
                     <span class="menu-toggle-box">
                         <span class="menu-line"></span>
@@ -62,7 +56,6 @@
                 </button>
             </div>
         </div>
-
         <nav id="mobile-menu" class="mobile-nav" aria-label="منوی موبایل">
             <div class="mobile-nav-search">
                 <div class="search-bar">
@@ -98,7 +91,7 @@
             <h1><i class="fa-solid fa-users"></i> جامعه مهربان</h1>
             <a href="./create-post.html" class="btn-create-post"><i class="fa-solid fa-plus"></i> ایجاد پست جدید</a>
         </div>
-
+    
         <!-- فیلترها -->
         <div class="feed-filters">
             <button class="filter-btn active"><i class="fa-solid fa-layer-group"></i> همه</button>
@@ -110,71 +103,14 @@
                 <input type="text" placeholder="جستجو در پست‌ها..." />
             </div>
         </div>
-
-        <!-- کارت‌های پست -->
-        <div class="post-card">
-            <div class="post-header">
-                <img src="https://i.pravatar.cc/80?img=47" alt="سمیه احمدی" class="post-avatar" />
-                <div class="post-meta">
-                    <span class="post-author-name">سمیه احمدی</span>
-                    <span class="post-time">۲ ساعت پیش</span>
-                </div>
-                <span class="post-category">روانشناسی کودک</span>
-            </div>
-            <div class="post-content">
-                <p>تجربه‌ی خودم رو در مورد مدیریت خشم کودک ۴ ساله‌ام به اشتراک می‌ذارم. وقتی عصبانی می‌شه، به جای تنبیه، سعی می‌کنم آرامش رو حفظ کنم و بهش کمک کنم احساساتش رو بیان کنه. واقعاً جواب داده!</p>
-            </div>
-            <div class="post-actions">
-                <button class="post-action-btn liked"><i class="fa-solid fa-heart"></i> ۱۲۴</button>
-                <button class="post-action-btn"><i class="fa-regular fa-comment"></i> ۲۸ نظر</button>
-                <button class="post-action-btn"><i class="fa-solid fa-share-nodes"></i> اشتراک‌گذاری</button>
-                <a href="./post-detail.html" class="post-action-btn" style="margin-right: auto; color: var(--pink-deep); font-weight: 800;">مشاهده کامل</a>
-            </div>
-        </div>
-
-        <div class="post-card">
-            <div class="post-header">
-                <img src="https://i.pravatar.cc/80?img=68" alt="علی رضایی" class="post-avatar" />
-                <div class="post-meta">
-                    <span class="post-author-name">علی رضایی</span>
-                    <span class="post-time">۵ ساعت پیش</span>
-                </div>
-                <span class="post-category">مشاوره خانواده</span>
-            </div>
-            <div class="post-content">
-                <p>یه نکته‌ی مهم برای زوج‌های جوان: قبل از ازدواج حتماً در مورد انتظارات مالی و سبک زندگی صحبت کنید. این موضوع باعث می‌شه بعداً دچار سوءتفاهم نشید.</p>
-            </div>
-            <div class="post-actions">
-                <button class="post-action-btn"><i class="fa-regular fa-heart"></i> ۸۹</button>
-                <button class="post-action-btn"><i class="fa-regular fa-comment"></i> ۱۴ نظر</button>
-                <button class="post-action-btn"><i class="fa-solid fa-share-nodes"></i> اشتراک‌گذاری</button>
-                <a href="./post-detail.html" class="post-action-btn" style="margin-right: auto; color: var(--pink-deep); font-weight: 800;">مشاهده کامل</a>
-            </div>
-        </div>
-
-        <div class="post-card">
-            <div class="post-header">
-                <img src="https://i.pravatar.cc/80?img=44" alt="مریم کاظمی" class="post-avatar" />
-                <div class="post-meta">
-                    <span class="post-author-name">مریم کاظمی</span>
-                    <span class="post-time">۱ روز پیش</span>
-                </div>
-                <span class="post-category">تغذیه</span>
-            </div>
-            <div class="post-content">
-                <p>صبحانه‌ی سالم برای کودکانی که به مدرسه می‌رن: نان سبوس‌دار + پنیر کم‌نمک + گردو + یه لیوان شیر. این ترکیب انرژی لازم رو تا ظهر تأمین می‌کنه.</p>
-                <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=600&h=400&fit=crop" alt="صبحانه سالم" />
-            </div>
-            <div class="post-actions">
-                <button class="post-action-btn"><i class="fa-regular fa-heart"></i> ۲۱۰</button>
-                <button class="post-action-btn"><i class="fa-regular fa-comment"></i> ۴۵ نظر</button>
-                <button class="post-action-btn"><i class="fa-solid fa-share-nodes"></i> اشتراک‌گذاری</button>
-                <a href="./post-detail.html" class="post-action-btn" style="margin-right: auto; color: var(--pink-deep); font-weight: 800;">مشاهده کامل</a>
-            </div>
+    
+        <!-- کانتینر برای پست‌ها -->
+        <div id="posts-container">
+            <div style="text-align: center; padding: 50px; color: var(--text-light);">در حال بارگذاری پست‌ها...</div>
         </div>
     </main>
 
-    <!-- ====== فوتر (کپی شده از صفحه اصلی) ====== -->
+    <!-- ====== فوتر ====== -->
     <footer class="main-footer">
         <div class="footer-aurora" aria-hidden="true"></div>
         <div class="container footer-content">
@@ -211,7 +147,6 @@
                 </form>
             </div>
         </div>
-
         <div class="footer-social-section">
             <div class="footer-social-title">
                 <i class="fa-solid fa-heart"></i> ما را در شبکه‌های اجتماعی دنبال کنید
@@ -230,12 +165,12 @@
                 <a href="#" class="footer-contact-item"><i class="fa-solid fa-location-dot"></i> تهران، خیابان مهربانی</a>
             </div>
         </div>
-
         <div class="footer-bottom">
             <p>تمامی حقوق برای مهربان محفوظ است &copy; ۱۴۰۵</p>
         </div>
     </footer>
 
     <script src="../ASSETS/JS/script.js" defer></script>
+    <script src="./ASSETS/JS/society.js" defer></script>
 </body>
 </html>

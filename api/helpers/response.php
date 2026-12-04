@@ -32,8 +32,14 @@ if (!function_exists('jsonError')) {
 
 if (!function_exists('requireAuth')) {
     function requireAuth() {
-        $user = authUser();
-        if (!$user) jsonError('ابتدا وارد شوید', 401);
-        return $user;
+        // این تابع به تابع authUser() نیاز دارد که در فایل database.php تعریف شده است
+        // پس فایلی که این تابع را صدا می‌زند، باید database.php را هم require کرده باشد
+        if (function_exists('authUser')) {
+            $user = authUser();
+            if (!$user) jsonError('ابتدا وارد شوید', 401);
+            return $user;
+        } else {
+            jsonError('خطای داخلی: تابع احراز هویت یافت نشد', 500);
+        }
     }
 }
