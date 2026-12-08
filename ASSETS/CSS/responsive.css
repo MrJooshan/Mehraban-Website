@@ -1,7 +1,25 @@
 /* ==================================================================
-   مهربان — Responsive (پاستیلی آبی–صورتی)
+   مهربان — Responsive
+   Mobile-first fixes for mobile (≤768px), tablet, laptop, desktop, TV
    ================================================================== */
 
+/* ══════════════════════════════════════════════════════════════════
+   1. DESKTOP / TV  (≥ 1440px)
+   ══════════════════════════════════════════════════════════════════ */
+@media (min-width: 1440px) {
+    .container { max-width: 1400px; }
+}
+
+@media (min-width: 1920px) {
+    .container { max-width: 1680px; }
+    body { font-size: 16px; }
+    .hero-layout { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
+    .hero-main-slider { min-height: 520px; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   2. LAPTOP  (1024px – 1439px)
+   ══════════════════════════════════════════════════════════════════ */
 @media (max-width: 1200px) {
     .hero-layout { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
     .hero-features { grid-template-columns: repeat(4, 1fr); }
@@ -13,6 +31,9 @@
     .logo-image { height: 50px; }
 }
 
+/* ══════════════════════════════════════════════════════════════════
+   3. TABLET  (769px – 1023px)
+   ══════════════════════════════════════════════════════════════════ */
 @media (max-width: 992px) {
     .desktop-nav { display: none; }
     .menu-toggle { display: grid; }
@@ -29,56 +50,431 @@
     .footer-content { grid-template-columns: 1fr 1fr; }
 }
 
+/* ══════════════════════════════════════════════════════════════════
+   4. MOBILE  (≤ 768px)
+   ══════════════════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
-    .hero-features { grid-template-columns: 1fr 1fr; }
-    .stats-feature { grid-column: span 2; }
-    .stats-row { flex-wrap: wrap; gap: 10px; justify-content: flex-start; }
-    .stat-divider { display: none; }
-    .stat-item { width: 45%; }
 
-    .hero-main-slider { min-height: 350px; }
-    .slide-content { max-width: 90%; right: 5%; }
-    .slide-content h1 { font-size: 26px; }
-    .slide-content h2 { font-size: 20px; }
-    .slide-content p { font-size: 13px; }
-    .slide-actions { flex-direction: column; align-items: flex-start; gap: 12px; }
-    .slider-controls { left: 5%; right: 5%; }
+    /* ───────────────────────────────────────────────────────────────
+       4.0 حذف کامل همه انیمیشن‌های صفحه (رفع لرزش)
+       ─────────────────────────────────────────────────────────────── */
+    html, body {
+        overflow-x: hidden;
+        animation: none !important;
+    }
 
-    .categories-showcase { padding: 50px 0 60px; }
-    .categories-showcase .categories-section { grid-template-columns: repeat(2, 1fr); }
-    .cat-header { gap: 14px; }
-    .cat-header-line { flex-basis: 40px; }
-    .cat-title { font-size: 26px; }
+    .main-header {
+        animation: none !important;
+        background: linear-gradient(120deg, #ffe9f4 0%, #e3edff 100%) !important;
+        background-size: 100% 100% !important;
+    }
 
-    .quick-access-grid { min-height: 220px; }
-    .footer-content { grid-template-columns: 1fr; }
-    .logo-image { height: 44px; }
+    .header-glow,
+    .glow-orb,
+    .hero-shape,
+    .hero-grid-pattern,
+    .promo-bg-glow,
+    .cat-orb,
+    .cat-ring,
+    .cat-particle,
+    .cat-grid-lines,
+    .cat-card-glow,
+    .footer-aurora,
+    .notification-glow {
+        animation: none !important;
+        opacity: 0.35 !important;
+    }
 
-    .qa-item { padding: 14px 12px; gap: 10px; }
-    .qa-icon { width: 40px; height: 40px; font-size: 17px; }
-    .qa-title { font-size: 12.5px; }
-    .qa-desc { font-size: 11px; }
-}
+    .cat-card,
+    .feature-card,
+    .feature-mini,
+    .advisor-card,
+    .qa-item,
+    .video-card {
+        animation: none !important;
+        transition: none !important;
+    }
 
-@media (max-width: 576px) {
-    .header-actions .search-bar { display: none; }
-    .header-actions .notification-btn { display: none; }
-    .hero-side-promo { padding: 20px; }
-    .hero-features { grid-template-columns: 1fr; }
-    .stats-feature { grid-column: span 1; }
-    .stat-item { width: 100%; }
+    .animate-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
 
-    .quick-access-grid { grid-template-columns: 1fr; min-height: auto; gap: 10px; }
-    .qa-item { padding: 14px; }
-    .qa-icon { width: 40px; height: 40px; font-size: 16px; }
+    .cat-card:hover,
+    .feature-card:hover,
+    .advisor-card:hover,
+    .qa-item:hover,
+    .btn-primary:hover,
+    .btn-promo-cta:hover,
+    .social-btn:hover,
+    .icon-btn:hover {
+        transform: none !important;
+    }
 
-    .footer-socials { gap: 10px; }
-    .social-btn { width: 46px; height: 46px; font-size: 20px; }
-    .footer-contact { flex-direction: column; gap: 8px; }
-}
+    .cat-eyebrow { animation: none !important; }
+    .floating, .floating-delay { animation: none !important; }
 
-@media (max-width: 480px) {
-    .categories-showcase .categories-section { grid-template-columns: 1fr; }
+    .cat-card:hover .cat-icon,
+    .qa-item:hover .qa-icon,
+    .feature-mini:hover .feat-icon {
+        transform: none !important;
+        animation: none !important;
+    }
+
+    /* ───────────────────────────────────────────────────────────────
+       4.1 🔴 هدر موبایل — چیدمان لوگو + دکمه همبرگری
+       ─────────────────────────────────────────────────────────────── */
+
+    /* مخفی کردن دکمه‌های ورود/ثبت‌نام و اعلان از هدر */
+    .header-actions .auth-buttons,
+    .header-actions .notification-btn { display: none !important; }
+
+    /* 🔴 مخفی کردن اینپوت جستجو از هدر — فقط داخل منو */
+    .header-actions .search-bar { display: none !important; }
+
+    /* چیدمان هدر: لوگو راست، دکمه چپ */
+    .header-inner {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 12px;
+        padding: 10px 0;
+        min-height: 64px;
+    }
+
+    /* لوگو سایز مناسب */
+    .logo { flex-shrink: 0; }
+    .logo-image {
+        height: 40px;
+        width: auto;
+    }
+
+    /* دکمه همبرگری: سایز و مکان مناسب */
+    .menu-toggle {
+        display: grid !important;
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        margin-right: auto;
+    }
+
+    /* header-actions فقط شامل دکمه همبرگری می‌شه */
+    .header-actions {
+        display: flex !important;
+        align-items: center !important;
+        gap: 0 !important;
+        margin-right: 0;
+    }
+
+    /* مخفی کردن wrapper پروفایل در هدر — فقط داخل منو */
+    .user-profile-wrapper .user-profile .user-name { display: none; }
+
+    /* ───────────────────────────────────────────────────────────────
+       4.2 اسلایدر هیرو
+       ─────────────────────────────────────────────────────────────── */
+    .hero-section {
+        padding: 24px 0 40px;
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .hero-inner-container { padding-inline: 12px; }
+
+    .hero-layout {
+        display: block;
+        margin-bottom: 0;
+    }
+
+    .hero-side-promo { display: none !important; }
+
+    .hero-main-slider {
+        width: 100%;
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .slider-track { min-height: 0; height: 100%; }
+    .slide img { object-fit: cover; }
+
+    .slide-content {
+        right: 5%;
+        left: 5%;
+        max-width: 90%;
+        top: auto;
+        bottom: 16%;
+        transform: none;
+    }
+
+    .slide-badge {
+        font-size: 11px;
+        padding: 4px 10px;
+        margin-bottom: 10px;
+    }
+
+    .slide-content h1 { font-size: 20px; margin-bottom: 4px; }
+    .slide-content h2 { font-size: 15px; margin-bottom: 8px; }
+    .slide-content p  { font-size: 11.5px; margin-bottom: 14px; }
+
+    .slide-actions { flex-direction: row; gap: 8px; flex-wrap: wrap; }
+
+    .btn-primary {
+        padding: 9px 16px;
+        font-size: 12px;
+        border-radius: 12px;
+    }
+    .btn-play { font-size: 12px; gap: 6px; }
+    .btn-play i { width: 34px; height: 34px; font-size: 12px; }
+
+    .slider-arrows { display: none !important; }
+
+    .slider-controls {
+        bottom: 12px;
+        left: 5%;
+        right: 5%;
+        justify-content: center;
+    }
+
+    .slider-dots { justify-content: center; }
+    .dot { width: 7px; height: 7px; }
+    .dot.active { width: 18px; }
+
+    .slide-counter {
+        top: 12px;
+        right: 12px;
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+
+    /* ───────────────────────────────────────────────────────────────
+       4.3 ویژگی‌ها + آمار: کاملاً حذف در موبایل
+       ─────────────────────────────────────────────────────────────── */
+    .hero-features,
+    .features-unified,
+    .feature-mini,
+    .stats-feature,
+    .feature-card {
+        display: none !important;
+    }
+
+    /* ───────────────────────────────────────────────────────────────
+       4.4 دسته‌بندی‌ها
+       ─────────────────────────────────────────────────────────────── */
+    .categories-showcase {
+        padding: 32px 0 40px;
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .cat-header { gap: 10px; margin-bottom: 24px; }
     .cat-header-line { display: none; }
-    .mobile-nav { padding: 20px 16px 30px; }
+    .cat-eyebrow { font-size: 11px; padding: 4px 12px; }
+    .cat-title { font-size: 22px; gap: 6px; }
+    .cat-subtitle { font-size: 12px; }
+
+    .categories-showcase .categories-section {
+        display: flex !important;
+        flex-wrap: nowrap;
+        gap: 10px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 4px 12px 16px;
+        margin: 0 -12px;
+        scrollbar-width: none;
+    }
+    .categories-showcase .categories-section::-webkit-scrollbar { display: none; }
+
+    .categories-showcase .cat-card {
+        flex: 0 0 128px;
+        scroll-snap-align: start;
+        padding: 16px 10px 14px;
+        border-radius: 18px;
+    }
+
+    .categories-showcase .cat-icon {
+        width: 46px; height: 46px;
+        font-size: 18px;
+        border-radius: 14px;
+        margin-bottom: 10px;
+    }
+
+    .categories-showcase .cat-card h3 { font-size: 12.5px; margin-bottom: 2px; }
+    .categories-showcase .cat-card p  { font-size: 10px; }
+    .cat-card-arrow { display: none; }
+
+    /* ───────────────────────────────────────────────────────────────
+       4.5 مشاوران منتخب
+       ─────────────────────────────────────────────────────────────── */
+    .content-zone--advisors { padding: 8px 0; }
+
+    .advisors-section {
+        display: block;
+        margin: 24px 0;
+    }
+
+    .section-header { margin-bottom: 14px; }
+    .section-header h2 { font-size: 18px; padding-right: 12px; }
+    .section-header h2::before { height: 18px; width: 4px; }
+    .view-all { font-size: 12px; }
+
+    .advisors-grid {
+        display: flex !important;
+        flex-wrap: nowrap;
+        gap: 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 4px 12px 16px;
+        margin: 0 -12px;
+        scrollbar-width: none;
+        grid-template-columns: unset !important;
+    }
+    .advisors-grid::-webkit-scrollbar { display: none; }
+
+    .advisor-card {
+        flex: 0 0 152px;
+        scroll-snap-align: start;
+        padding: 14px 10px;
+        border-radius: 18px;
+    }
+
+    .advisor-img-wrapper { width: 62px; height: 62px; margin-bottom: 8px; }
+    .advisor-card h3 { font-size: 12.5px; }
+    .advisor-card p { font-size: 10.5px; margin-bottom: 6px; }
+    .rating { font-size: 11px; margin-bottom: 8px; }
+    .btn-outline { padding: 7px; font-size: 11px; border-radius: 10px; }
+
+    .side-promo-banner { display: none !important; }
+
+    /* ───────────────────────────────────────────────────────────────
+       4.6 ویدیو + دسترسی سریع
+       ─────────────────────────────────────────────────────────────── */
+    .content-zone--middle { padding: 24px 0 36px; }
+
+    .middle-section {
+        display: block;
+        margin-bottom: 0;
+    }
+
+    .video-card { margin-bottom: 16px; border-radius: 18px; }
+    .video-info { padding: 14px; }
+    .video-info h3 { font-size: 14px; margin-bottom: 4px; }
+    .video-info p { font-size: 11.5px; }
+    .video-author { padding: 12px 14px 14px; gap: 10px; }
+    .video-author img { width: 34px; height: 34px; }
+    .video-author-name { font-size: 12px; }
+    .video-author-role { font-size: 10.5px; }
+    .video-author-follow { font-size: 10.5px; padding: 5px 10px; }
+
+    .quick-access-wrapper { margin-top: 16px; }
+    .quick-access-grid {
+        display: flex !important;
+        flex-wrap: nowrap;
+        gap: 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 4px 12px 14px;
+        margin: 0 -12px;
+        min-height: auto !important;
+        scrollbar-width: none;
+        grid-template-columns: unset !important;
+        grid-template-rows: unset !important;
+    }
+    .quick-access-grid::-webkit-scrollbar { display: none; }
+
+    .qa-item {
+        flex: 0 0 148px;
+        scroll-snap-align: start;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px;
+        border-radius: 14px;
+    }
+    .qa-icon { width: 34px; height: 34px; font-size: 14px; border-radius: 10px; }
+    .qa-title { font-size: 11.5px; }
+    .qa-desc  { font-size: 10px; }
+
+    /* ───────────────────────────────────────────────────────────────
+       4.7 فوتر
+       ─────────────────────────────────────────────────────────────── */
+    .main-footer { padding: 32px 0 16px; }
+
+    .footer-col.newsletter-col,
+    .footer-social-title,
+    .footer-contact { display: none !important; }
+
+    .footer-content {
+        display: grid !important;
+        grid-template-columns: 1.2fr 1fr 1fr !important;
+        gap: 16px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .footer-brand p { font-size: 11.5px; line-height: 1.7; margin-bottom: 0; }
+    .footer-brand .logo { margin-bottom: 8px; }
+    .logo-image--sm { height: 38px; }
+
+    .footer-col h4 { font-size: 13px; margin-bottom: 10px; }
+    .footer-col ul li { margin-bottom: 6px; }
+    .footer-col ul li a { font-size: 11.5px; }
+
+    .footer-social-section {
+        padding: 16px 12px !important;
+        margin-bottom: 12px !important;
+        gap: 12px !important;
+        border-top: 1px solid rgba(255,132,186,.2) !important;
+        border-bottom: 1px solid rgba(153,194,255,.2) !important;
+    }
+
+    .footer-socials {
+        gap: 8px !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 2px 0;
+        scrollbar-width: none;
+        justify-content: flex-start !important;
+    }
+    .footer-socials::-webkit-scrollbar { display: none; }
+
+    .social-btn {
+        flex: 0 0 38px;
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 15px !important;
+        border-radius: 12px !important;
+    }
+
+    .footer-bottom { font-size: 11px; padding-top: 14px; }
+    .footer-bottom p { margin: 0; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   5. MOBILE TIGHT  (≤ 480px)
+   ══════════════════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+    .hero-main-slider { aspect-ratio: 16 / 11; }
+    .slide-content h1 { font-size: 17px; }
+    .slide-content h2 { font-size: 13px; }
+    .slide-content p  { font-size: 10.5px; }
+
+    .cat-title { font-size: 20px; }
+    .cat-card { flex: 0 0 116px !important; }
+
+    .footer-content { grid-template-columns: 1fr 1fr !important; }
+    .footer-col.footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 360px) {
+    .hero-main-slider { aspect-ratio: 4 / 3; }
 }

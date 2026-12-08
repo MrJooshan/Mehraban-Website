@@ -1,20 +1,15 @@
 /**
  * =====================================================
- * Header & Footer Injector v2.0
- * - تزریق هدر و فوتر مشترک در همه صفحات
- * - تشخیص خودکار مسیر پایه (root یا زیرپوشه)
- * - dispatch رویداد header:ready برای همگام‌سازی با auth-guard
+ * Header & Footer Injector v2.1
+ * - دکمه‌های ورود/ثبت‌نام فقط داخل منوی همبرگری در موبایل
+ * - دراپ‌داون کاربر داخل باکس منوی موبایل
  * =====================================================
  */
 (function (window, document) {
     'use strict';
 
-    /* ---------------------------------------------------
-       ۱. تشخیص پیشوند مسیر
-       --------------------------------------------------- */
     function detectPrefix() {
         const path = window.location.pathname;
-        // اگر در زیرپوشه‌ای از این‌ها هستیم، ../ لازم است
         if (/\/(Consultation|Store|Society|Educational-Video|Play&Painting|Profile|Cart|Orders|Settings|Notifications|Favorites|Advisor|Seller|Admin)\//.test(path)) {
             return '../';
         }
@@ -23,9 +18,6 @@
 
     const P = detectPrefix();
 
-    /* ---------------------------------------------------
-       ۲. آیتم‌های ناوبری
-       --------------------------------------------------- */
     const NAV_ITEMS = [
         { href: P + 'index.html',                     label: 'خانه',         match: /\/index\.html$/ },
         { href: P + 'Consultation/consultation.html', label: 'مشاوره',       match: /\/Consultation\// },
@@ -40,7 +32,35 @@
     }
 
     /* ---------------------------------------------------
-       ۳. ساخت HTML هدر
+       آیتم‌های منوی دراپ‌داون (مشترک هدر و موبایل)
+       --------------------------------------------------- */
+    const DROPDOWN_ITEMS = [
+        { href: P + 'Profile/profile.html',     icon: 'fa-regular fa-user',        label: 'پروفایل من' },
+        { href: P + 'Orders/orders.html',       icon: 'fa-solid fa-box',           label: 'سفارش‌های من' },
+        { href: P + 'Favorites/favorites.html', icon: 'fa-regular fa-heart',       label: 'علاقه‌مندی‌ها' },
+        { href: P + 'Notifications/notifications.html', icon: 'fa-regular fa-bell', label: 'اعلان‌ها', badge: '3' },
+        { href: P + 'Settings/settings.html',   icon: 'fa-solid fa-gear',          label: 'تنظیمات' },
+    ];
+
+    function buildDropdownItems(prefixClass) {
+        let html = '';
+        DROPDOWN_ITEMS.forEach(function (item) {
+            html += '<a href="' + item.href + '" class="dropdown-item ' + (prefixClass || '') + '">';
+            html += '  <i class="' + item.icon + '"></i>';
+            html += '  <span>' + item.label + '</span>';
+            if (item.badge) html += '  <span class="dropdown-badge">' + item.badge + '</span>';
+            html += '</a>';
+        });
+        html += '<div class="dropdown-divider"></div>';
+        html += '<a href="#" class="dropdown-item logout" data-logout>';
+        html += '  <i class="fa-solid fa-arrow-right-from-bracket"></i>';
+        html += '  <span>خروج از حساب</span>';
+        html += '</a>';
+        return html;
+    }
+
+    /* ---------------------------------------------------
+       هدر
        --------------------------------------------------- */
     function headerHTML() {
         const desktopLinks = NAV_ITEMS.map(function (i) {
@@ -88,7 +108,7 @@
             '              <span class="pd-role" id="dropdownRole">کاربر عادی</span>',
             '            </div>',
             '          </div>',
-            '          <div id="dropdownMenuItems"></div>',
+            '          <div id="dropdownMenuItems">' + buildDropdownItems('') + '</div>',
             '        </div>',
             '      </div>',
             '      <button class="menu-toggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobile-menu">',
@@ -108,15 +128,21 @@
             '      </div>',
             '    </div>',
             '    <ul class="mobile-nav-list">' + mobileLinks + '</ul>',
+            /* دکمه‌های ورود/ثبت‌نام — فقط داخل منوی موبایل */
             '    <div class="mobile-nav-auth" data-guest-only>',
             '      <a href="' + P + 'login.html" class="btn-login">ورود</a>',
             '      <a href="' + P + 'register.html" class="btn-register">ثبت نام</a>',
             '    </div>',
-            '    <div class="mobile-nav-profile" data-auth-only>',
-            '      <span class="user-avatar" id="mobileAvatar" data-avatar style="width:44px;height:44px;font-size:18px;"></span>',
-            '      <div>',
+            /* پروفایل کاربر با دراپ‌داون داخل باکس منو */
+            '    <div class="mobile-nav-profile" id="mobileProfile" data-auth-only>',
+            '      <span class="user-avatar" id="mobileAvatar" data-avatar style="width:42px;height:42px;font-size:16px;"></span>',
+            '      <div class="mobile-profile-info">',
             '        <div class="user-name" id="mobileUserName">کاربر</div>',
             '        <div class="user-role" id="mobileUserRole">عضو مهربان</div>',
+            '      </div>',
+            '      <i class="fa-solid fa-chevron-down mobile-profile-chevron"></i>',
+            '      <div class="mobile-dropdown" id="mobileDropdown">',
+            '        <div id="mobileDropdownItems">' + buildDropdownItems('') + '</div>',
             '      </div>',
             '    </div>',
             '  </nav>',
@@ -125,7 +151,7 @@
     }
 
     /* ---------------------------------------------------
-       ۴. ساخت HTML فوتر
+       فوتر
        --------------------------------------------------- */
     function footerHTML() {
         return [
@@ -138,7 +164,7 @@
             '      </a>',
             '      <p>همراه خانواده در مسیر رشد و شکوفایی. با مهربان، زندگی شیرین‌تر می‌شود.</p>',
             '    </div>',
-            '    <div class="footer-col">',
+            '    <div class="footer-col footer-links">',
             '      <h4>دسترسی سریع</h4>',
             '      <ul>',
             '        <li><a href="' + P + 'Consultation/consultation.html">مشاوره</a></li>',
@@ -147,7 +173,7 @@
             '        <li><a href="' + P + 'Play&Painting/play-paint.html">بازی و نقاشی</a></li>',
             '      </ul>',
             '    </div>',
-            '    <div class="footer-col">',
+            '    <div class="footer-col footer-support">',
             '      <h4>پشتیبانی</h4>',
             '      <ul>',
             '        <li><a href="' + P + 'contact.html">تماس با ما</a></li>',
@@ -187,7 +213,7 @@
     }
 
     /* ---------------------------------------------------
-       ۵. تزریق و dispatch رویداد
+       تزریق
        --------------------------------------------------- */
     function inject() {
         const headerPlaceholder = document.getElementById('site-header');
@@ -200,7 +226,6 @@
             footerPlaceholder.outerHTML = footerHTML();
         }
 
-        // اطلاع‌رسانی به auth-guard
         window.dispatchEvent(new CustomEvent('header:ready'));
     }
 

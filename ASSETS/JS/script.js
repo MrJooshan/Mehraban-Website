@@ -40,10 +40,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     updateSlider();
     start();
+
+    /* ─── Swipe support (mobile) ─── */
+    let touchStartX = 0, touchStartY = 0, isDragging = false;
+    const SWIPE_THRESHOLD = 45;
+
+    sliderWrapper.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      isDragging = true;
+      stop();
+    }, { passive: true });
+
+    sliderWrapper.addEventListener('touchend', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+
+      if (Math.abs(dx) > SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy)) {
+        // RTL: کشیدن به چپ → بعدی، به راست → قبلی
+        if (dx < 0) next(); else prev();
+      }
+      start();
+    }, { passive: true });
   };
 
   /* ============================================================
-     تایمر شمارش معکوس تبلیغ — global
+     تایمر شمارش معکوس تبلیغ
      ============================================================ */
   window.initPromoTimer = function (endDate) {
     const els = {
@@ -93,6 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileNav.classList.remove('open');
     menuToggle.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('menu-open');
+
+    // بستن دراپ‌داون پروفایل
+    const mp = document.getElementById('mobileProfile');
+    if (mp) mp.classList.remove('open');
   }
   function toggleMobileMenu() {
     if (!menuToggle || !mobileNav) return;
@@ -114,7 +143,35 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ============================================================
-     انیمیشن اسکرول — global
+     دراپ‌داون پروفایل داخل منوی همبرگری (موبایل)
+     ============================================================ */
+  document.addEventListener('click', (e) => {
+    const profile = document.getElementById('mobileProfile');
+    if (!profile) return;
+
+    const clickedLink = e.target.closest('.mobile-dropdown a');
+    if (clickedLink) {
+      // لینک داخل دراپ‌داون کلیک شد → بستن منو
+      if (clickedLink.hasAttribute('data-logout')) {
+        e.preventDefault();
+        const logoutBtn = document.querySelector('[data-logout]');
+        if (logoutBtn) logoutBtn.click();
+      }
+      return;
+    }
+
+    if (profile.contains(e.target)) {
+      profile.classList.toggle('open');
+      return;
+    }
+
+    if (!profile.contains(e.target)) {
+      profile.classList.remove('open');
+    }
+  });
+
+  /* ============================================================
+     انیمیشن اسکرول
      ============================================================ */
   function initScrollReveal() {
     const items = document.querySelectorAll('.animate-on-scroll:not(.visible)');

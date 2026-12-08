@@ -1,6 +1,5 @@
 /* ==================================================================
-   مهربان — پاستیلی آبی–صورتی (Blue & Pink)
-   پالت غالب: Pink #ff84ba · Blue #99c2ff · آبی عمیق #5b8ed6 · صورتی عمیق #e85a97
+   مهربان — پاستیلی آبی–صورتی (Blue & Pink) — v2.1
    ================================================================== */
 
 :root {
@@ -90,7 +89,7 @@ input:focus-visible {
 .floating-delay { animation: float 5s ease-in-out infinite 1s; }
 
 /* ==================================================================
-   هدر — آبی/صورتی
+   هدر
    ================================================================== */
 .main-header {
     position: sticky;
@@ -289,7 +288,7 @@ body.is-auth .user-profile { display:inline-flex; }
 body.is-auth .notification-btn { display:grid; }
 
 /* ==================================================================
-   هیرو — آبی/صورتی
+   هیرو
    ================================================================== */
 .hero-section {
     position: relative;
@@ -445,7 +444,7 @@ body.is-auth .notification-btn { display:grid; }
     border: 1px solid rgba(255,255,255,.35);
 }
 
-/* بنر تبلیغاتی — آبی/صورتی بلور */
+/* بنر تبلیغاتی */
 .hero-side-promo {
     position: relative;
     border-radius: var(--border-radius);
@@ -535,48 +534,106 @@ body.is-auth .notification-btn { display:grid; }
 }
 .btn-promo-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(153,194,255,.55); }
 
-/* ویژگی‌های پایین هیرو */
+/* ==================================================================
+   ویژگی‌ها + آمار  (v2.1 — features-unified)
+   ================================================================== */
 .hero-features {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
     gap: 16px;
 }
 
+/* ─── باکس جامع ۴ ویژگی ─── */
+.features-unified {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(153,194,255,0.28);
+    border-radius: var(--border-radius);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    transition: var(--transition);
+}
+
+.feature-mini {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 16px;
+    transition: var(--transition);
+}
+.feature-mini:hover {
+    background: rgba(255,255,255,.9);
+    transform: translateY(-2px);
+}
+
+.feature-mini .feat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    margin-bottom: 8px;
+    transition: transform .3s ease;
+}
+.feature-mini:hover .feat-icon { transform: scale(1.08) rotate(-6deg); }
+
+/* رنگ آیکون‌ها */
+.feature-mini:nth-child(1) .feat-icon { background: #ffe0ef; color: var(--pink-deep); }
+.feature-mini:nth-child(2) .feat-icon { background: #dce9ff; color: var(--blue-deep); }
+.feature-mini:nth-child(3) .feat-icon { background: #ffe4f0; color: var(--pink); }
+.feature-mini:nth-child(4) .feat-icon { background: #d6e6ff; color: var(--blue-deep); }
+
+.feature-mini h4 {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+}
+.feature-mini p {
+    font-size: 11px;
+    color: var(--text-light);
+    line-height: 1.4;
+}
+
+/* ─── کارت آمار ─── */
 .feature-card {
     background: rgba(255,255,255,0.85);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(153,194,255,0.28);
     border-radius: var(--border-radius);
     padding: 20px;
-    display: flex; flex-direction: column; align-items: center; text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
     box-shadow: var(--shadow-sm);
     transition: var(--transition);
 }
 .feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); background: #fff; border-color: rgba(255,132,186,0.4); }
 
-.feat-icon {
-    width: 52px; height: 52px; border-radius: 50%;
-    display: grid; place-items: center; font-size: 22px; margin-bottom: 16px;
+.stats-feature {
+    align-items: stretch;
+    text-align: right;
+    padding: 16px 20px;
+    justify-content: center;
 }
-.feature-card:nth-child(1) .feat-icon { background: #ffe0ef; color: var(--pink-deep); }
-.feature-card:nth-child(2) .feat-icon { background: #dce9ff; color: var(--blue-deep); }
-.feature-card:nth-child(3) .feat-icon { background: #ffe4f0; color: var(--pink); }
-.feature-card:nth-child(4) .feat-icon { background: #d6e6ff; color: var(--blue-deep); }
-
-.feature-card h4 { font-size: 15px; font-weight: 800; margin-bottom: 6px; color: var(--text-dark); }
-.feature-card p { font-size: 12px; color: var(--text-light); }
-
-.stats-feature { align-items: stretch; text-align: right; padding: 20px 24px; justify-content: center; }
-.stats-header { font-size: 14px; font-weight: 800; color: var(--pink-deep); display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
-.stats-row { display: flex; justify-content: space-between; align-items: center; }
+.stats-header { font-size: 13px; font-weight: 800; color: var(--pink-deep); display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.stats-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 16px; }
 .stat-item { display: flex; flex-direction: column; }
-.stat-val { font-size: 18px; font-weight: 900; color: var(--text-dark); display: flex; align-items: center; gap: 6px; }
-.stat-val i { font-size: 12px; color: var(--blue-deep); }
-.stat-lbl { font-size: 11px; color: var(--text-light); }
-.stat-divider { width: 1px; height: 30px; background: rgba(153,194,255,0.4); }
+.stat-val { font-size: 16px; font-weight: 900; color: var(--text-dark); display: flex; align-items: center; gap: 6px; }
+.stat-val i { font-size: 11px; color: var(--blue-deep); }
+.stat-lbl { font-size: 10.5px; color: var(--text-light); }
+.stat-divider { display: none; }
 
 /* ==================================================================
-   دسته‌بندی‌ها — آبی/صورتی
+   دسته‌بندی‌ها
    ================================================================== */
 @keyframes catOrbFloat { 0%,100%{transform:translate(0,0) scale(1);opacity:.55} 50%{transform:translate(30px,-40px) scale(1.15);opacity:.85} }
 @keyframes catRingPulse { 0%,100%{transform:scale(1);opacity:.3} 50%{transform:scale(1.08);opacity:.6} }
@@ -738,9 +795,8 @@ body.is-auth .notification-btn { display:grid; }
 .cat-card:hover .cat-card-arrow { opacity: 1; transform: translateX(-50%) translateY(0); animation: catArrowSlide 1.6s ease-in-out infinite; }
 
 /* ==================================================================
-   بخش‌ها — آبی/صورتی
+   بخش مشاوران
    ================================================================== */
-
 .content-zone--advisors {
     background:
         radial-gradient(800px 400px at 0% 0%, rgba(255,132,186,.15), transparent 60%),
@@ -808,7 +864,7 @@ body.is-auth .notification-btn { display:grid; }
 .side-promo-cta { font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; color: #fff; }
 
 /* ==================================================================
-   بخش میانی — آبی/صورتی
+   بخش میانی
    ================================================================== */
 @keyframes qaShine {
     0% { transform: translateX(-150%) skewX(-20deg); }
@@ -986,7 +1042,7 @@ body.is-auth .notification-btn { display:grid; }
 .qa-item:hover .qa-title { color: var(--qa-color); }
 
 /* ==================================================================
-   فوتر — آبی/صورتی
+   فوتر
    ================================================================== */
 .main-footer {
     position: relative;
@@ -1111,6 +1167,9 @@ body.is-auth .notification-btn { display:grid; }
     z-index: 1;
 }
 
+/* ==================================================================
+   پلیس‌هولدرها
+   ================================================================== */
 .slide-placeholder,
 .advisor-placeholder {
   width: 100%;
@@ -1140,4 +1199,18 @@ body.is-auth .notification-btn { display:grid; }
   border-radius: 16px;
   font-weight: 600;
   grid-column: 1 / -1;
+}
+
+/* رفع لرزش کل صفحه در موبایل */
+@media (max-width: 768px) {
+    * {
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        transition-duration: 0.15s !important;
+    }
+    html, body {
+        position: relative;
+        overflow-x: hidden;
+        width: 100%;
+    }
 }

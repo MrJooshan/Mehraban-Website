@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function checkAuth() {
         try {
             // استفاده از مسیر مطلق برای اطمینان از دسترسی از هر پوشه‌ای
-            const response = await fetch('/M-V1/api/me.php', { 
+            const response = await fetch('/M-V1/api/posts/me.php', { 
                 credentials: 'include' 
             });
             

@@ -31,7 +31,7 @@
             <div class="container hero-inner-container">
                 <div class="hero-layout">
                     <!-- اسلایدر: داینامیک -->
-                    <div class="hero-main-slider">
+                    <div class="hero-main-slider" id="heroSlider">
                         <div class="slider-track" id="sliderTrack"></div>
                         <div class="slider-controls">
                             <div class="slider-dots" id="sliderDots"></div>
@@ -43,7 +43,7 @@
                         <div class="slide-counter"><i class="fa-regular fa-clone"></i> — / —</div>
                     </div>
 
-                    <!-- تبلیغ کنار: داینامیک -->
+                    <!-- تبلیغ کنار: داینامیک (در موبایل مخفی) -->
                     <aside class="hero-side-promo" id="heroSidePromo">
                         <div class="promo-bg-glow"></div>
                         <div class="promo-top-tag"><i class="fa-solid fa-bullhorn"></i> <span class="promo-tag-text">تبلیغات</span></div>
@@ -61,28 +61,31 @@
                     </aside>
                 </div>
 
-                <!-- ویژگی‌ها: ثابت مثل نسخه قدیم + آمار داینامیک -->
+                <!-- ویژگی‌ها + آمار: در موبایل یک باکس جامع + آمار کنارش -->
                 <div class="hero-features">
-                    <div class="feature-card">
-                        <div class="feat-icon"><i class="fa-solid fa-shield-check"></i></div>
-                        <h4>امنیت و اعتماد</h4>
-                        <p>تضمین امنیت اطلاعات شما</p>
+                    <div class="features-unified" aria-label="ویژگی‌های مهربان">
+                        <div class="feature-mini">
+                            <div class="feat-icon"><i class="fa-solid fa-shield-check"></i></div>
+                            <h4>امنیت</h4>
+                            <p>تضمین اطلاعات</p>
+                        </div>
+                        <div class="feature-mini">
+                            <div class="feat-icon"><i class="fa-solid fa-gift"></i></div>
+                            <h4>جوایز</h4>
+                            <p>ارزشمند</p>
+                        </div>
+                        <div class="feature-mini">
+                            <div class="feat-icon"><i class="fa-solid fa-users"></i></div>
+                            <h4>جامعه</h4>
+                            <p>بزرگ کاربران</p>
+                        </div>
+                        <div class="feature-mini">
+                            <div class="feat-icon"><i class="fa-regular fa-calendar"></i></div>
+                            <h4>زمان</h4>
+                            <p>تا دی ماه</p>
+                        </div>
                     </div>
-                    <div class="feature-card">
-                        <div class="feat-icon"><i class="fa-solid fa-gift"></i></div>
-                        <h4>جوایز ارزشمند</h4>
-                        <p>با ارزش‌ترین جوایز</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feat-icon"><i class="fa-solid fa-users"></i></div>
-                        <h4>جامعه بزرگ</h4>
-                        <p>بیش از صد هزار کاربر</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feat-icon"><i class="fa-regular fa-calendar"></i></div>
-                        <h4>زمان برگزاری</h4>
-                        <p>تا ها دی ماه</p>
-                    </div>
+
                     <div class="feature-card stats-feature">
                         <div class="stats-header"><i class="fa-solid fa-chart-simple"></i> آمار پلتفرم</div>
                         <div class="stats-row" id="statsRow"></div>
@@ -91,7 +94,7 @@
             </div>
         </section>
 
-        <!-- دسته‌بندی‌ها: ثابت مثل نسخه قدیم -->
+        <!-- دسته‌بندی‌ها -->
         <section class="categories-showcase animate-on-scroll" aria-label="دسته‌بندی‌های مهربان">
             <div class="cat-bg-effects" aria-hidden="true">
                 <span class="cat-orb cat-orb-1"></span>
@@ -174,11 +177,10 @@
                             <h2>مشاوران منتخب</h2>
                             <a href="./Consultation/advisors.html" class="view-all">مشاهده همه <i class="fa-solid fa-arrow-left"></i></a>
                         </div>
-                        <!-- مشاوران: داینامیک -->
                         <div class="advisors-grid" id="advisorsGrid"></div>
                     </div>
 
-                    <!-- بنر مشاوران: ثابت مثل نسخه قدیم -->
+                    <!-- بنر مشاوران: در موبایل مخفی -->
                     <div class="side-promo-banner">
                         <img src="./ASSETS/IMGS/Family-IMG.png" alt="خانواده سالم" />
                         <div class="side-promo-overlay">
@@ -200,11 +202,9 @@
                             <h2>محتوای امروز</h2>
                             <a href="#" class="view-all">آرشیو <i class="fa-solid fa-arrow-left"></i></a>
                         </div>
-                        <!-- ویدیو: داینامیک -->
                         <div id="todayVideoContainer"></div>
                     </div>
 
-                    <!-- دسترسی سریع: ثابت مثل نسخه قدیم -->
                     <div class="quick-access-wrapper">
                         <div class="section-header">
                             <h2>دسترسی سریع</h2>

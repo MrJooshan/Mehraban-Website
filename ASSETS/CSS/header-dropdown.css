@@ -1,4 +1,8 @@
-/* ========== آواتار ========== */
+/* ==========================================================
+   Header Dropdown — Desktop + Mobile
+   ========================================================== */
+
+/* ---------- آواتار ---------- */
 .user-avatar,
 .user-avatar-img {
     width: 34px;
@@ -24,6 +28,7 @@
     display: inline-block;
 }
 
+/* ---------- دکمه پروفایل هدر ---------- */
 .user-profile {
     display: inline-flex;
     align-items: center;
@@ -60,7 +65,7 @@
     color: #e85a97;
 }
 
-/* ========== Dropdown ========== */
+/* ---------- Dropdown (دسکتاپ) ---------- */
 .profile-dropdown {
     position: absolute;
     top: calc(100% + 10px);
@@ -129,7 +134,8 @@
 .profile-dropdown-header .pd-role.role-seller  { background: #fff3e0; color: #c2740c; }
 .profile-dropdown-header .pd-role.role-admin   { background: #fde8e8; color: #d32f2f; }
 
-.profile-dropdown a.dropdown-item {
+.profile-dropdown a.dropdown-item,
+.mobile-dropdown a.dropdown-item {
     display: flex;
     align-items: center;
     gap: 11px;
@@ -140,32 +146,40 @@
     font-weight: 500;
     transition: background .15s ease, color .15s ease;
 }
-.profile-dropdown a.dropdown-item i {
+.profile-dropdown a.dropdown-item i,
+.mobile-dropdown a.dropdown-item i {
     width: 18px;
     text-align: center;
     color: #6c7a91;
     font-size: 14px;
     transition: color .15s ease;
 }
-.profile-dropdown a.dropdown-item:hover {
+.profile-dropdown a.dropdown-item:hover,
+.mobile-dropdown a.dropdown-item:hover {
     background: #f5f8ff;
     color: #1f6fdd;
 }
-.profile-dropdown a.dropdown-item:hover i { color: #1f6fdd; }
+.profile-dropdown a.dropdown-item:hover i,
+.mobile-dropdown a.dropdown-item:hover i { color: #1f6fdd; }
 
-.profile-dropdown .dropdown-divider {
+.profile-dropdown .dropdown-divider,
+.mobile-dropdown .dropdown-divider {
     height: 1px;
     background: #f1f4f9;
     margin: 4px 0;
 }
-.profile-dropdown a.dropdown-item.logout { color: #e74c3c; }
-.profile-dropdown a.dropdown-item.logout i { color: #e74c3c; }
-.profile-dropdown a.dropdown-item.logout:hover {
+.profile-dropdown a.dropdown-item.logout,
+.mobile-dropdown a.dropdown-item.logout { color: #e74c3c; }
+.profile-dropdown a.dropdown-item.logout i,
+.mobile-dropdown a.dropdown-item.logout i { color: #e74c3c; }
+.profile-dropdown a.dropdown-item.logout:hover,
+.mobile-dropdown a.dropdown-item.logout:hover {
     background: #fff2f0;
     color: #c0392b;
 }
 
-.profile-dropdown .dropdown-badge {
+.profile-dropdown .dropdown-badge,
+.mobile-dropdown .dropdown-badge {
     margin-right: auto;
     background: #ff4757;
     color: #fff;
@@ -177,13 +191,132 @@
     text-align: center;
 }
 
-/* ========== کلاس‌های کمکی ========== */
+/* ---------- کلاس‌های کمکی ---------- */
 [data-guest-only].is-hidden,
 [data-auth-only].is-hidden {
     display: none !important;
 }
 
+/* ==========================================================
+   MOBILE (≤ 768px)
+   ========================================================== */
 @media (max-width: 768px) {
+
+    /* مخفی کردن دکمه‌های auth از هدر — فقط در منو */
+    .header-actions .auth-buttons { display: none !important; }
+    .header-actions .notification-btn { display: none !important; }
+
+    /* wrapper پروفایل هدر هم مخفی — فقط داخل منو */
+    .user-profile-wrapper { display: none !important; }
+
+    /* منوی موبایل: فاصله مناسب */
+    .mobile-nav {
+        padding: 16px 12px 32px !important;
+    }
+
+    /* دکمه‌های ورود/ثبت‌نام داخل منو */
+    .mobile-nav-auth {
+        display: flex !important;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+    .mobile-nav-auth .btn-login,
+    .mobile-nav-auth .btn-register {
+        width: 100%;
+        padding: 12px !important;
+        font-size: 13px !important;
+        border-radius: 14px !important;
+        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* ─── پروفایل کاربر در منو ─── */
+    .mobile-nav-profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff;
+        border: 1px solid #e8ecf9;
+        border-radius: 16px;
+        padding: 10px 12px;
+        margin: 0 0 12px !important;
+        box-shadow: 0 4px 12px rgba(153,194,255,.15);
+        cursor: pointer;
+        position: relative;
+        flex-wrap: wrap;
+        transition: all .25s ease;
+    }
+    .mobile-nav-profile:hover {
+        border-color: #ff84ba;
+        box-shadow: 0 6px 18px rgba(255,132,186,.25);
+    }
+    .mobile-nav-profile .user-avatar {
+        width: 42px !important;
+        height: 42px !important;
+        font-size: 16px !important;
+    }
+    .mobile-nav-profile .mobile-profile-info {
+        flex: 1;
+        min-width: 0;
+    }
+    .mobile-nav-profile .user-name {
+        font-size: 13px;
+        font-weight: 800;
+        color: #2c3e50;
+    }
+    .mobile-nav-profile .user-role {
+        font-size: 11px;
+        color: #7a7a9a;
+    }
+    .mobile-nav-profile .mobile-profile-chevron {
+        font-size: 10px;
+        color: #7a8aa0;
+        transition: transform .3s ease;
+    }
+    .mobile-nav-profile.open .mobile-profile-chevron {
+        transform: rotate(180deg);
+        color: #e85a97;
+    }
+
+    /* ─── دراپ‌داون داخل باکس منو ─── */
+    .mobile-nav-profile .mobile-dropdown {
+        flex-basis: 100%;
+        display: none;
+        margin-top: 8px;
+        background: #f8faff;
+        border-radius: 14px;
+        border: 1px solid #eef1f7;
+        overflow: hidden;
+        box-shadow: inset 0 1px 3px rgba(0,0,0,.03);
+        transition: all .3s ease;
+    }
+    .mobile-nav-profile.open .mobile-dropdown {
+        display: block;
+        animation: slideDown .3s ease;
+    }
+
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-6px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .mobile-dropdown a.dropdown-item {
+        padding: 10px 14px;
+        font-size: 12.5px;
+    }
+    .mobile-dropdown a.dropdown-item i {
+        width: 16px;
+        font-size: 12px;
+    }
+    .mobile-dropdown .dropdown-badge {
+        font-size: 9px;
+        padding: 1px 6px;
+    }
+
+    /* نام کاربر در هدر hide (اگه یه جایی wrapper نمایش داده شد) */
     .user-profile .user-name { display: none; }
     .user-profile { padding: 4px; }
     .profile-dropdown { left: auto; right: 0; min-width: 240px; }
